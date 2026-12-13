@@ -59,7 +59,7 @@ function ServiceDirectoryPage() {
           <p>Choose your appliance and city to find the right repair page, then book online or call our team.</p>
           <div className="ts-hero-actions">
             <button type="button" className="ts-button ts-button-light" onClick={openSpeedy}>Book Online</button>
-            <a className="ts-hero-phone" href="tel:8444607038">Call (844) 460-7038</a>
+            <a className="ts-hero-phone" href="tel:+18444607038">Call (844) 460-7038</a>
           </div>
         </div>
         <div className="ts-hero-badge" aria-hidden="true">
@@ -203,7 +203,7 @@ function ServiceDirectoryPage() {
         <aside className="ts-booking-aside">
           <h2>Request a Repair Visit</h2>
           <p>Book your appointment online and choose a time that works for you.</p>
-          <p>Prefer to talk? Call <a href="tel:8444607038">(844) 460-7038</a>.</p>
+          <p>Prefer to talk? Call <a href="tel:+18444607038">(844) 460-7038</a>.</p>
         </aside>
         <div className="ts-booking-main">
           <div className="ts-booking-form">

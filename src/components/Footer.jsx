@@ -35,7 +35,7 @@ function Footer() {
         <Link to="/brands">Brands</Link> &nbsp;•&nbsp;{' '}
         <Link to="/account">Account</Link>
       </p>
-      <p className="os-foot-contact"><a href="tel:8444607038">(844) 460-7038</a> &nbsp;•&nbsp; <a href="mailto:service@topspeedappliance.net">service@topspeedappliance.net</a></p>
+      <p className="os-foot-contact"><a href="tel:+18444607038">(844) 460-7038</a> &nbsp;•&nbsp; <a href="mailto:service@topspeedappliance.net">service@topspeedappliance.net</a></p>
       <p>© {new Date().getFullYear()} Top Speed Appliance LLC — The Faster, The Better.</p>
       <p>Fast • Reliable • Professional</p>
       <p>Service-area business — repairs at your location across 65 cities in Broward, Palm Beach &amp; Miami-Dade.</p>

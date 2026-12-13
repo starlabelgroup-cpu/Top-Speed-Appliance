@@ -48,7 +48,7 @@ export default function BookPage() {
           <strong>$99 diagnostic</strong> — residential, collected at booking and credited
           toward your approved repair. &nbsp;Open <strong>Mon–Fri, 8am–7pm</strong>. &nbsp;
           Prefer the phone? Call{' '}
-          <a href="tel:8444607038">(844) 460-7038</a>.
+          <a href="tel:+18444607038">(844) 460-7038</a>.
         </div>
 
         {/* Option 1 — the classic web form leads (form-first rule). */}

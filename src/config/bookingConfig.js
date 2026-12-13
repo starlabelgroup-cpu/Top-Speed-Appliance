@@ -16,7 +16,7 @@ export const BOOKING_CONFIG = {
 
   // Phone number for direct calls
   PHONE_NUMBER: '(844) 460-7038',
-  PHONE_LINK: 'tel:8444607038',
+  PHONE_LINK: 'tel:+18444607038',
 
   EMAIL: 'service@topspeedappliance.net',
 
