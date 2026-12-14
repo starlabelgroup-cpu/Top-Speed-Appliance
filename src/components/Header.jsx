@@ -148,6 +148,15 @@ function Header() {
             <NavLink to="/commercial-appliance-repair" className={navLinkClass}>Commercial</NavLink>
             <NavLink to="/service-areas" className={navLinkClass}>Service Areas</NavLink>
             <a
+              href="https://appliance-plus-app.vercel.app/?utm_source=topspeedappliance.net&utm_medium=snippet&utm_campaign=appliance-plus-shopping"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+              data-appliance-plus-snippet="header"
+            >
+              Shop Appliance Plus
+            </a>
+            <a
               href={SERVICE_OS_LINKS.propertyManagers}
               target="_blank"
               rel="noopener noreferrer"
