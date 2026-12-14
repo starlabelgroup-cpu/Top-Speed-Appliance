@@ -189,7 +189,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 
       {/* ---------- what we repair ---------- */}
       <section className="os-section" id="services" style={{ paddingBottom: 30 }}>
