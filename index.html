@@ -81,6 +81,96 @@
 .os-hero-title{font-size:30px;margin-bottom:12px}
 }
 </style>
+    <style data-p146="d129-net-reserve">
+/* P-146 D-129 (APR-20261214-034, Ramone approved; .net Preview leg,
+   production promotion is Ramone's tap): reserve the Live Streaming
+   Ads hero space BEFORE the rotation embed expands, so the nav never
+   renders truncated under the floating pills on initial load.
+   Mechanism (CSS only, no copy/price/logo/booking/mic change): the
+   embed auto-injects its big player (#data-adstream-live-player)
+   immediately after the first <header> (the Overdrive strip), above
+   the main nav header, and fills [data-fly-rotation] below the nav
+   with a small card. Before the script runs, the Overdrive header
+   carries a bottom margin + skeleton panel exactly the player's
+   reserved height, and the mount reserves the card height. The
+   moment the player exists, :has() removes the margin/skeleton and
+   the player itself holds the same min-height (loading state
+   included), so the nav's position never moves. Tell Speedy
+   (.os-float-btn) and Offers & Promos (.tsp-btn + panel) are pinned
+   fully on-screen, safe-area aware, transform pinned to none. */
+:root { --p146-player-h: 400px; --p146-card-h: 216px; }
+@media (max-width: 1100px) { :root { --p146-player-h: 448px; } }
+@media (max-width: 760px) { :root { --p146-player-h: 560px; --p146-card-h: 264px; } }
+@media (max-width: 480px) { :root { --p146-player-h: 600px; } }
+header.ts-header {
+  position: relative;
+  overflow: visible;
+  margin-bottom: var(--p146-player-h);
+}
+header.ts-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: var(--p146-player-h);
+  background: linear-gradient(120deg, #1a0204, #7a0a10 45%, #000 90%);
+  border-top: 4px solid #e5161a;
+  border-bottom: 4px solid #e5161a;
+  box-sizing: border-box;
+  z-index: 0;
+  pointer-events: none;
+}
+body:has(#data-adstream-live-player) header.ts-header { margin-bottom: 0; }
+body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
+#data-adstream-live-player { min-height: var(--p146-player-h); }
+[data-fly-rotation] {
+  min-height: var(--p146-card-h);
+  box-sizing: border-box;
+}
+.os-float-btn {
+  right: calc(16px + env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  margin: 0;
+  transform: none !important;
+}
+.tsp-btn {
+  left: calc(16px + env(safe-area-inset-left, 0px)) !important;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  margin: 0;
+  transform: none !important;
+}
+.tsp-panel {
+  left: calc(16px + env(safe-area-inset-left, 0px)) !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 98px) !important;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .os-float-btn {
+    right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100vw - 24px);
+  }
+  .tsp-btn {
+    left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100vw - 24px);
+  }
+  .tsp-panel {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none;
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 148px) !important;
+  }
+}
+    </style>
   </head>
   <body>
     <div id="root"></div>
