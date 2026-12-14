@@ -168,6 +168,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Fly Stream snippet (APR-20261213-023) — in-flow homepage
+          card beside LiveSphere, no overlay. */}
+      <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
+        <div className="os-wrap">
+          <a
+            href="https://speed-flyers-flyos.vercel.app/?utm_source=topspeedappliance.net&utm_medium=snippet&utm_campaign=fly-stream#flystream"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-fly-stream-snippet="homepage"
+            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, boxSizing: 'border-box', width: '100%', padding: '20px 22px', borderRadius: 18, background: '#0A0A0A', color: '#FFFFFF', textDecoration: 'none', border: '2px solid #E8232A' }}
+          >
+            <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 46, height: 46, flex: 'none', borderRadius: 12, background: '#E8232A', color: '#FFFFFF', fontWeight: 900, fontSize: 26, lineHeight: 1 }}>▶</span>
+            <span style={{ flex: '1 1 220px', minWidth: 0 }}>
+              <span style={{ display: 'block', fontWeight: 800, fontSize: 20, lineHeight: 1.25 }}>▶ Fly Stream — Live Flyers</span>
+              <span style={{ display: 'block', marginTop: 4, fontSize: 14.5, lineHeight: 1.45, color: '#E8E8E8' }}>Watch live flyers on Fly Stream.</span>
+            </span>
+            <span style={{ flex: 'none', fontWeight: 800, fontSize: 15, color: '#FFFFFF', background: '#E8232A', borderRadius: 999, padding: '10px 18px' }}>Watch →</span>
+          </a>
+        </div>
+      </section>
+
       {/* ---------- what we repair ---------- */}
       <section className="os-section" id="services" style={{ paddingBottom: 30 }}>
         <div className="os-wrap">
