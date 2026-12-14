@@ -2547,3 +2547,52 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
     max-height: calc(100dvh - 148px) !important;
   }
 }
+
+/* P-149 APR-20261214-043 Leg C D-149/D-150/D-135-residual .net
+   (CSS only, no copy/price/logo; orbit-haven Preview only, production
+   Promote is Ramone's tap): exactly one Turbo Search/Guide set (floating
+   embed pills kept, duplicate in-header buttons hidden, which also frees
+   the strip so Offers never covers the header phone), nav labels wrap
+   whole and never truncate, Serving South Florida + REQUEST SERVICE to
+   full contrast (request button no longer dark/disabled-looking), MORE
+   FROM TOP SPEED card rail wraps with no horizontal scrollbar/black
+   void clipping Appliance Plus, Guide/Offers pinned visible on-screen. */
+.header-strip-actions .turbo-search-btn,
+.header-strip-actions .guide-btn { display: none !important; }
+.call-now { flex: none; white-space: nowrap; }
+.os-lockup small { color: #dceBFF; font-weight: 600; font-size: 12.5px; }
+.header-strip .book-now-btn {
+  background: linear-gradient(180deg, #e8322e 0%, #b91c1c 100%);
+  color: #fff;
+  font-weight: 800;
+  border: 1px solid #ffb3b3;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+  white-space: nowrap;
+}
+.header-strip .book-now-btn:hover {
+  background: linear-gradient(180deg, #f0443e 0%, #c81e1e 100%);
+}
+@media (min-width: 1241px) {
+  .header .header-main-os .container { flex-wrap: wrap; }
+  .header .nav.os-nav { flex-wrap: wrap; row-gap: 4px; justify-content: flex-end; }
+  .header .nav.os-nav .nav-link { flex: none; overflow: visible; text-overflow: clip; }
+  :root { --os-sticky-offset: 216px; }
+}
+[data-promo-7]>div:last-child{flex-wrap:wrap!important;overflow-x:visible!important;overflow-y:visible!important}
+[data-promo-7] a[data-promo-brand]{flex:1 1 150px!important;min-width:0!important}
+#data-adstream-live-player{max-height:none!important;overflow-y:visible!important;overflow-x:hidden!important}
+[data-fly-rotation]>div{max-height:none!important;overflow:visible!important}
+.sg-btn {
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+  left: max(12px, env(safe-area-inset-left, 0px)) !important;
+  visibility: visible;
+  opacity: 1;
+}
+.tsp-btn {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  left: max(12px, env(safe-area-inset-left, 0px)) !important;
+}
+@media (max-width: 640px) {
+  .sg-btn { bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important; }
+  .tsp-btn { bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
+}
