@@ -1,4 +1,14 @@
 import { LOCATION_SERVICE_PAGES } from './locationServicePages'
+import {
+  SEO_CITIES_BY_COUNTY,
+  SEO_COUNTIES,
+  SEO_PROBLEMS,
+  SEO_SERVICES,
+  getAllCities,
+  getCitySlug,
+} from './seoLeadData'
+import { blogPosts } from './blogData'
+import { BOOKING_CONFIG } from '../config/bookingConfig'
 
 // The site is served on the www host (the bare domain redirects to www), so
 // every canonical URL must be built on www — a bare-domain canonical points
@@ -62,7 +72,63 @@ const CITY_PAGE_META = {
   },
 }
 
-const PAGE_META = {
+// SEO landing pages (SeoLandingPage, /:seoSlug) and blog posts (BlogPost,
+// /blog/:slug). APR-20261214-044: these registries were never prerendered, so
+// every one of those routes served the homepage shell with canonical "/" and
+// Google filed them as duplicates without a user-selected canonical. Entries
+// reuse the exact title/description strings the components apply at runtime
+// (SeoLandingPage seo useMemo / BlogPost effect), so prerendering only makes
+// the served HTML carry the same head plus the page's own canonical. Adding
+// them to PAGE_META also makes the global PageMeta effect agree with the
+// components instead of overwriting their head with the home fallback.
+const SEO_PAGE_META = {}
+for (const problem of SEO_PROBLEMS) {
+  SEO_PAGE_META[`/${problem.slug}`] = {
+    title: `${problem.title} | Same-Day Appliance Repair | Top Speed Appliance`,
+    description: `${problem.summary} Top Speed Appliance offers same-day appliance repair across Broward, Palm Beach, and Miami-Dade. Call ${BOOKING_CONFIG.PHONE_NUMBER}.`,
+  }
+}
+for (const county of SEO_COUNTIES) {
+  SEO_PAGE_META[`/${county.slug}`] = {
+    title: `Appliance Repair in ${county.name} | Top Speed Appliance`,
+    description: `Need appliance repair in ${county.name}? Same-day service available. Book online or call ${BOOKING_CONFIG.PHONE_NUMBER} for fast help.`,
+  }
+}
+for (const cityName of getAllCities()) {
+  const county = SEO_COUNTIES.find((c) => (SEO_CITIES_BY_COUNTY[c.slug] || []).includes(cityName))
+  SEO_PAGE_META[`/${getCitySlug(cityName)}`] = {
+    title: `Appliance Repair in ${cityName} FL | Top Speed Appliance`,
+    description: `Looking for appliance repair in ${cityName}? We serve ${county ? county.name : 'South Florida'} with same-day appointments. Call ${BOOKING_CONFIG.PHONE_NUMBER} or book online.`,
+  }
+}
+const SEO_AREAS = [
+  ...getAllCities().map((cityName) => ({ slug: getCitySlug(cityName), label: `${cityName} FL` })),
+  ...SEO_COUNTIES.map((county) => ({ slug: county.slug, label: county.name })),
+]
+for (const service of SEO_SERVICES) {
+  for (const area of SEO_AREAS) {
+    SEO_PAGE_META[`/${service.slug}-${area.slug}`] = {
+      title: `${service.name} in ${area.label} | Same-Day Service`,
+      description: service.partner
+        ? `${service.short} Serving ${area.label}.`
+        : `${service.short} Serving ${area.label}. Call ${BOOKING_CONFIG.PHONE_NUMBER} or book online with Top Speed Appliance.`,
+    }
+  }
+}
+
+const BLOG_PAGE_META = Object.fromEntries(
+  blogPosts.map((post) => [
+    `/blog/${post.slug}`,
+    {
+      title: `${post.title} | Top Speed Appliance Blog`,
+      description: post.excerpt,
+    },
+  ])
+)
+
+// Explicit entries below win over the generated registry entries on overlap
+// (e.g. the CityPage /appliance-repair-fort-lauderdale).
+const STATIC_PAGE_META = {
   '/': HOME_META,
   '/service-areas': {
     title: 'Appliance Repair Service Areas in South Florida | Top Speed Appliance',
@@ -215,6 +281,8 @@ const PAGE_META = {
   ...LOCATION_PAGE_META,
   ...CITY_PAGE_META,
 }
+
+const PAGE_META = { ...SEO_PAGE_META, ...BLOG_PAGE_META, ...STATIC_PAGE_META }
 
 // Extra explicit routes prerendered with the fallback (home) meta. Their
 // runtime head comes from the global PageMeta fallback today, so prerendering
