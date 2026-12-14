@@ -157,6 +157,15 @@ function Header() {
               Shop Appliance Plus
             </a>
             <a
+              href="https://livesphere-bay.vercel.app/?utm_source=topspeedappliance.net&utm_medium=snippet&utm_campaign=livesphere"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+              data-livesphere-snippet="header"
+            >
+              LiveSphere
+            </a>
+            <a
               href={SERVICE_OS_LINKS.propertyManagers}
               target="_blank"
               rel="noopener noreferrer"
