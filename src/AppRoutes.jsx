@@ -51,8 +51,6 @@ function AppRoutes() {
       <PageMeta />
       <OverdriveHeader homeUrl="/" bookingUrl="https://topspeedserviceos.com/super-booking" engageUrl="https://topspeedserviceos.com/overdrive" />
       <Header />
-      {/* Streaming ads APR-20261213-040: live streaming ads on every route (shared layout) */}
-      <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
       <SpeedyFloat />
       <Suspense fallback={null}>
         <Routes>
