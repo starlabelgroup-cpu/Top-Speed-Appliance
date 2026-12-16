@@ -2603,3 +2603,13 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
    scroll) removed that. Unlock only, no new scrollbar styling. */
 html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!important;overflow-y:scroll!important;overflow-x:clip!important}
 .ts-panel.ts-panel-active{height:auto!important;max-height:none!important;overflow-y:visible!important;overflow-x:clip!important}
+
+/* Ramone 2026-12-15: .net desktop only — show full original page.
+   Embed interface hides all but active panel (mobile panel view
+   kept untouched <=860px). Desktop: every panel in normal flow,
+   interface bar/sheet hidden, native scroll preserved. */
+@media (min-width:861px){
+#ts-interface-bar,#ts-interface-sheet{display:none!important}
+.ts-panel{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:0!important}
+html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!important;overflow-y:scroll!important;overflow-x:clip!important}
+}
