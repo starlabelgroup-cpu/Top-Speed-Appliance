@@ -2596,3 +2596,11 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
   .sg-btn { bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important; }
   .tsp-btn { bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* Ramone approved 2026-12-15: native visible fast scroll bar only */
+html{overflow-y:scroll!important;scroll-behavior:auto!important;scrollbar-width:auto;scrollbar-gutter:stable}
+body{overflow-y:visible!important}
+::-webkit-scrollbar{width:16px}
+::-webkit-scrollbar-track{background:#d9e2ec}
+::-webkit-scrollbar-thumb{background:#5d7188;border:3px solid #d9e2ec;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:#10243e}
