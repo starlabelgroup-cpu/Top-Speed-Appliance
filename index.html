@@ -181,5 +181,47 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
 <script src="https://topspeedserviceos.com/speedy-guide.js" defer></script>
   <script src="https://topspeedserviceos.com/listings-embed.js" defer></script>
 <script src="/intelligence-consent.js" defer></script>
+<script data-net-pill-pin>
+/* .net deterministic pill slots (Ramone 2026-12-15): Guide/Offers left,
+   Turbo/Tell Speedy right, steady — no slot swapping or re-pin fighting.
+   Embed clearance scripts set inline !important bottom/left/right on a
+   timer/mutation cycle, which beats stylesheet rules and made Guide and
+   Turbo Search jump. This guard re-asserts the exact host slots (same
+   values as net-os.css) only when a pill has actually deviated, so the
+   pills never move on screen. Positioning only; nothing removed. */
+(function () {
+  var SLOTS = [
+    ['.tsp-btn:not(.tsp-docked)', 'left', 16, 72],
+    ['.sg-btn', 'left', 76, 132],
+    ['.os-float-btn', 'right', 16, 72],
+    ['.tsw-btn', 'right', 16, 72],
+    ['#speedyBtn', 'right', 16, 72],
+    ['.tsq-btn', 'right', 82, 134]
+  ];
+  function pin() {
+    var phone = window.innerWidth <= 640;
+    var inset = phone ? 12 : 16;
+    SLOTS.forEach(function (slot) {
+      document.querySelectorAll(slot[0]).forEach(function (el) {
+        var bottom = (phone ? slot[3] : slot[2]) + 'px';
+        var side = slot[1];
+        var other = side === 'left' ? 'right' : 'left';
+        if (el.style.getPropertyValue('bottom') !== bottom) el.style.setProperty('bottom', bottom, 'important');
+        if (el.style.getPropertyValue(side) !== inset + 'px') el.style.setProperty(side, inset + 'px', 'important');
+        if (el.style.getPropertyValue(other) !== 'auto') el.style.setProperty(other, 'auto', 'important');
+        if (el.style.getPropertyValue('top') !== 'auto') el.style.setProperty('top', 'auto', 'important');
+        if (el.style.getPropertyValue('margin') !== '0px') el.style.setProperty('margin', '0px', 'important');
+        if (el.style.getPropertyValue('transform') !== 'none') el.style.setProperty('transform', 'none', 'important');
+      });
+    });
+  }
+  var queued = false;
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pin(); }); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pin); else pin();
+  window.addEventListener('resize', queue, { passive: true });
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  setInterval(pin, 2000);
+})();
+</script>
 </body>
 </html>
