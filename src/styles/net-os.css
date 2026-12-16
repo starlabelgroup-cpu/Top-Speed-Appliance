@@ -2612,3 +2612,9 @@ header.ts-header::after{display:none!important;content:none!important}
 [data-fly-rotation]{min-height:0!important;height:0!important}
 #data-adstream-live-player,#ts-interface-bar,#ts-interface-sheet{display:none!important}
 .ts-panel{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+
+/* Ramone 2026-12-15: keep menu + header in place, original full
+   site package below. Header sticky/visible, menu toggle usable. */
+.header{position:sticky!important;top:0!important;z-index:1000!important;visibility:visible!important;opacity:1!important}
+.header .header-main-os,.header-strip{visibility:visible!important;opacity:1!important}
+@media (max-width:1240px){.header .header-main-os .menu-toggle{display:block!important;visibility:visible!important}}
