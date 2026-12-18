@@ -2766,3 +2766,84 @@ html.ts-eco-tell-visible .os-float-btn { visibility: hidden !important; }
 .os-eco, .os-eco-grid, .os-eco-card {
   scroll-margin-top: calc(var(--os-sticky-offset) + 12px);
 }
+
+/* ============================================================
+   PT-653 (Ramone, 2026-12-18 15:44 EST — "Fix all four now" +
+   the 15:45 missed-items list). Seven homepage defects, one
+   consolidated block so the patch-stack above cannot rebreak them.
+   ============================================================ */
+
+/* (1) Header brand title can never run off the right edge: the
+   logo link may shrink, the lockup takes the remaining space and
+   the title WRAPS instead of clipping. Full title always visible —
+   no ellipsis, no max-width cap, at 320–430px and under Android
+   font boosting alike. */
+.header-strip .os-logo { flex: 1 1 auto !important; min-width: 0; }
+.header-strip .os-lockup { flex: 1 1 auto; min-width: 0; }
+.header-strip .os-lockup b {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
+}
+@media (max-width: 860px) {
+  .header-strip .os-lockup b { font-size: clamp(13px, 4vw, 15px); line-height: 1.15; }
+  .header-strip .os-lockup small { display: none; }
+  .header-strip .ts-header-shield { margin-right: 8px; }
+  .header-strip .ts-header-shield svg { width: 32px; height: 32px; }
+  .header-strip .os-logo-img { height: 34px; }
+}
+
+/* (5) Exactly ONE Turbo Search and ONE Guide: the header buttons
+   stay (they open the embeds' panels by clicking the embeds'
+   buttons programmatically), so the embeds' floating duplicates
+   (.tsq-btn / .sg-btn) are kept in the DOM for that click path
+   but removed from view — no second Turbo Search, no second
+   Guide, anywhere on .net. */
+.tsq-btn, .sg-btn {
+  position: fixed !important;
+  left: -9999px !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+/* (3) The two remaining floating pills — Offers & Promos (left)
+   and Tell Speedy (right) — dock in ONE row on one baseline,
+   directly above the mobile sticky bar, instead of the scattered
+   two-row stack that covered page text. */
+@media (max-width: 760px) {
+  .tsp-btn {
+    left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+    bottom: calc(79px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .os-float-btn {
+    right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(79px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* (2)+(6) The homepage snippet cards (Fly Stream, LiveSphere)
+   leave a right gutter for the page-slider rail on phones, so
+   neither the cards nor the rail are ever cut off or covered:
+   the card border ends before the rail zone and the rail sits
+   fully inside the viewport beside it. Tighter card padding on
+   small phones as well. */
+@media (max-width: 760px) {
+  .os-section:has(> .os-wrap > a[data-fly-stream-snippet="homepage"]) > .os-wrap,
+  .os-section:has(> .os-wrap > a[data-livesphere-snippet="homepage"]) > .os-wrap {
+    padding-right: 54px;
+  }
+}
+@media (max-width: 480px) {
+  a[data-fly-stream-snippet="homepage"] { padding: 16px !important; gap: 10px !important; }
+}

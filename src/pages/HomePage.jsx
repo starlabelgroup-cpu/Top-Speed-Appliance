@@ -189,11 +189,11 @@ export default function HomePage() {
             target="_blank"
             rel="noopener noreferrer"
             data-fly-stream-snippet="homepage"
-            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, boxSizing: 'border-box', width: '100%', padding: '20px 22px', borderRadius: 18, background: '#0A0A0A', color: '#FFFFFF', textDecoration: 'none', border: '2px solid #E8232A' }}
+            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, boxSizing: 'border-box', width: '100%', maxWidth: '100%', padding: '20px 22px', borderRadius: 18, background: '#0A0A0A', color: '#FFFFFF', textDecoration: 'none', border: '2px solid #E8232A' }}
           >
             <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 46, height: 46, flex: 'none', borderRadius: 12, background: '#E8232A', color: '#FFFFFF', fontWeight: 900, fontSize: 26, lineHeight: 1 }}>▶</span>
-            <span style={{ flex: '1 1 220px', minWidth: 0 }}>
-              <span style={{ display: 'block', fontWeight: 800, fontSize: 20, lineHeight: 1.25 }}>▶ Fly Stream — Live Flyers</span>
+            <span style={{ flex: '1 1 190px', minWidth: 0 }}>
+              <span style={{ display: 'block', fontWeight: 800, fontSize: 20, lineHeight: 1.25 }}>Fly Stream — Live Flyers</span>
               <span style={{ display: 'block', marginTop: 4, fontSize: 14.5, lineHeight: 1.45, color: '#E8E8E8' }}>Watch live flyers on Fly Stream.</span>
             </span>
             <span style={{ flex: 'none', fontWeight: 800, fontSize: 15, color: '#FFFFFF', background: '#E8232A', borderRadius: 999, padding: '10px 18px' }}>Watch →</span>
