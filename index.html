@@ -176,5 +176,30 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   <script src="/page-slider.js" defer></script>
+  <script src="https://topspeedserviceos.com/promos-embed.js" defer></script>
+  <script src="https://topspeedserviceos.com/speedy-guide.js" defer></script>
+  <script>
+  /* P-176(a) (Ramone approved 2026-12-18, "Approve all"): only one Tell
+     Speedy visible at a time near the footer — when the in-page Tell
+     Speedy button (Ecosystem band, .os-eco-tell) is on screen, the
+     floating Tell Speedy pill (.os-float-btn) hides; it returns as
+     soon as the in-page button leaves the viewport. Visibility only —
+     same words, same link/action on both. */
+  (function () {
+    function bind() {
+      var el = document.querySelector('.os-eco-tell');
+      if (!el || el.dataset.tsDupBound || !('IntersectionObserver' in window)) return;
+      el.dataset.tsDupBound = '1';
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          document.documentElement.classList.toggle('ts-eco-tell-visible', e.isIntersecting);
+        });
+      }, { threshold: 0.15 }).observe(el);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+    new MutationObserver(bind).observe(document.documentElement, { childList: true, subtree: true });
+  })();
+  </script>
 </body>
 </html>

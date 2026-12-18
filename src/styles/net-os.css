@@ -2618,3 +2618,151 @@ header.ts-header::after{display:none!important;content:none!important}
 .header{position:sticky!important;top:0!important;z-index:1000!important;visibility:visible!important;opacity:1!important}
 .header .header-main-os,.header-strip{visibility:visible!important;opacity:1!important}
 @media (max-width:1240px){.header .header-main-os .menu-toggle{display:block!important;visibility:visible!important}}
+
+/* ================================================================
+   Approve-all pack 2026-12-18 (Ramone 2026-12-18 00:31 EST
+   "Approve all", proposals P-162 leg 1 / P-164 / P-165 / P-166 /
+   P-171 legs 2-3 / P-176 — .net only). CSS spacing/visibility only:
+   no copy, price, logo or menu change; original menu/header/long
+   homepage otherwise unchanged exactly.
+   ================================================================ */
+
+/* P-162(1) + P-164: layout reserves the scrollbar gutter so the
+   fixed pill stack and the hero checkered edge never sit under the
+   scrollbar; the checker column is inset clear of the scrollbar. */
+html { scrollbar-gutter: stable; }
+@media (min-width: 1101px) {
+  .os-hero-checker { right: 14px; }
+}
+
+/* P-162(1): Tell Speedy pill clear of the MEET SPEEDY card at rest —
+   on desktop the card's wrapper (#meet-speedy) now carries the
+   right pill lane, so the card BOX (not just its text) ends clear
+   of the bottom-right pill stack; the card's own inner padding
+   returns to its original 28px so its content does not move. */
+@media (min-width: 1101px) {
+  #meet-speedy {
+    padding-right: max(0px, calc(232px - max(0px, (100vw - 1360px) / 2)));
+  }
+  .os-speedy-card { padding-right: 28px; }
+}
+
+/* P-164(1): WhatsApp and Text Us restored as two aligned, readable
+   pills side by side — same words, same links/numbers, proper pill
+   backgrounds, neither diagonal nor offset, fully inside the
+   viewport (the row wraps whole instead of clipping). */
+.os-hero-links { align-items: center; flex-wrap: wrap; gap: 12px; }
+.os-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform: none !important;
+  box-sizing: border-box;
+  max-width: calc(100vw - 40px);
+}
+.os-hero-links .sms {
+  background: rgba(53, 182, 255, 0.14);
+  border: 1.5px solid var(--os-sky);
+  color: var(--os-sky);
+}
+.os-hero-links .wa {
+  background: rgba(61, 220, 116, 0.13);
+  border: 1.5px solid #3ddc74;
+  color: #3ddc74;
+}
+
+/* P-164(2): the red Call pill stays seated in the sticky header's
+   nav row, vertically centred with the header/hero — never a lone
+   pill floating over empty black after scrolling (the whole header
+   is the sticky unit; the pill is centred inside its row). */
+.header .header-main-os .container { align-items: center; }
+.os-call-btn { align-self: center; position: relative; }
+
+/* P-166(1): restore the header Guide button and the header Turbo
+   Search button (PT-235 approved positions, opening the Guide /
+   Turbo Search panels via the embeds) — the P-149 leg hid both in
+   the strip; they render visibly again with readable pill styling.
+   Same words, same actions. */
+.header-strip-actions .turbo-search-btn,
+.header-strip-actions .guide-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.header-strip-actions .turbo-search-btn svg,
+.header-strip-actions .guide-btn svg { width: 18px; height: 18px; flex: none; }
+
+/* P-166(2): Portal Login readable at normal contrast on the black
+   strip — same words, same link. */
+.header-strip .portal-login-btn {
+  display: inline-flex;
+  align-items: center;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* P-166(3): top black bar fully visible on first load, no
+   half-clip at the top edge. */
+header.ts-header { margin-top: 0 !important; top: 0; }
+.header { margin-top: 0; }
+
+/* P-171(2): sticky header height reduced, spacing only — strip
+   padding, logo height, Ask Speedy pill height and nav-row padding
+   tightened; header/menu items themselves unchanged, so the full
+   H1 sits higher in the first viewport. */
+.header-strip-inner { padding-top: 6px; padding-bottom: 6px; gap: 8px 20px; }
+.os-logo-img { height: 40px; }
+.ask-speedy-pill { min-height: 46px; padding-top: 6px; padding-bottom: 6px; }
+.header .header-main-os .container { padding-top: 8px; padding-bottom: 8px; }
+.os-hero-inner { padding-top: 18px; }
+.os-hero-pill { margin-bottom: 12px; }
+
+/* P-176(a): when the in-page Tell Speedy (Ecosystem band) is on
+   screen, the floating Tell Speedy pill hides (visibility only) —
+   the toggle class is set by the small observer script in
+   index.html; neither button covers the checkered strip or the
+   "YOUR BUSINESS HERE" ad strip while both would show. */
+html.ts-eco-tell-visible .os-float-btn { visibility: hidden !important; }
+
+/* P-176(b): empty navy void below the footer flag image closed to
+   normal footer padding (spacing only). The flag image itself is
+   capped to its container so it never overflows. */
+.footer.footer-os { padding-bottom: 32px; }
+@media (max-width: 640px) {
+  .footer.footer-os { padding-bottom: 96px; }
+}
+.footer-flag {
+  display: block;
+  margin: 0 auto;
+  max-width: min(800px, 100%);
+  height: auto;
+}
+
+/* P-176(c): sticky header scrolled never clips ecosystem card
+   tops — the ecosystem section, its grid and its cards carry the
+   same scroll offset the rest of the page already uses. */
+.os-eco, .os-eco-grid, .os-eco-card {
+  scroll-margin-top: calc(var(--os-sticky-offset) + 12px);
+}
