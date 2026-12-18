@@ -33,6 +33,18 @@ const ECO_CARDS = [
   { name: 'Appliance Connect Pro', desc: 'Your garage + history — homeowners & property managers', status: 'Live', href: SERVICE_OS_LINKS.connectProApp },
   { name: 'Local OS', desc: 'Directory, reviews, ads', status: 'Live', href: SERVICE_OS_LINKS.local },
   { name: 'Media OS', desc: 'Top Speed 360 hub', status: 'In Design', to: '/media-os' },
+  { name: 'Appliance Connect', desc: 'Book, track and manage your repairs — customers', status: 'Live', href: SERVICE_OS_LINKS.connect },
+  { name: 'Appliance Pro', desc: 'Commercial appliance service', status: 'Live', href: SERVICE_OS_LINKS.appliancePro },
+  { name: 'PulseStream', desc: 'Live flyer streams', status: 'Live', href: SERVICE_OS_LINKS.pulseStream },
+  { name: 'Top Speed 360', desc: 'Videos, stories and live events', status: 'Live', href: SERVICE_OS_LINKS.topSpeed360 },
+  { name: 'Speedy Video', desc: 'Repair videos with Speedy', status: 'Live', href: SERVICE_OS_LINKS.speedyVideo },
+  { name: 'Appliance X', desc: 'Records, invoices and warranties', status: 'Live', href: SERVICE_OS_LINKS.applianceX },
+  { name: 'Appliance Fix', desc: 'Repair help and guides', status: 'Live', href: SERVICE_OS_LINKS.applianceFix },
+  { name: 'Get Apps', desc: 'Download the Top Speed apps', status: 'Live', href: SERVICE_OS_LINKS.getApps },
+  { name: 'Appliance Express', desc: 'Shop appliances — sales, delivery, install', status: 'Live', href: SERVICE_OS_LINKS.applianceExpress },
+  { name: 'Speed Home', desc: 'Home services, connected', status: 'Live', href: SERVICE_OS_LINKS.speedHome },
+  { name: 'Cleanout Vents', desc: 'Dryer vent cleaning — vendor partner', status: 'Live', href: SERVICE_OS_LINKS.cleanoutVents },
+  { name: 'Refer & Earn', desc: 'Refer friends, earn credits', status: 'Live', href: SERVICE_OS_LINKS.refer },
 ]
 
 const SAMPLE_STAGES = [

@@ -84,6 +84,8 @@ export default function MediaPage() {
           ))}
         </div>
 
+        <div data-tops-updates data-placement="pulsestream-video" data-layout="video" />
+
         <div className="os-media-cols">
           <div className="os-news-card" id="newsroom">
             <h2 className="os-media-kicker">DIGITAL NEWSROOM</h2>

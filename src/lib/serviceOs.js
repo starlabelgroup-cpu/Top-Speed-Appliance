@@ -41,6 +41,16 @@ export const SERVICE_OS_LINKS = {
   book: `${SERVICE_OS_WEB}/book`,
   refer: `${SERVICE_OS_WEB}/refer`,
   providerNetwork: 'https://topspeedapplianceservice.com',
+  connect: `${SERVICE_OS_WEB}/connect`,
+  pulseStream: `${SERVICE_OS_WEB}/pulsestream`,
+  topSpeed360: `${SERVICE_OS_WEB}/top-speed-360`,
+  speedyVideo: `${SERVICE_OS_WEB}/speedy-video`,
+  applianceX: `${SERVICE_OS_WEB}/appliance-x`,
+  applianceFix: `${SERVICE_OS_WEB}/appliance-fix`,
+  getApps: `${SERVICE_OS_WEB}/app-download`,
+  applianceExpress: `${SERVICE_OS_WEB}/appliance-express`,
+  speedHome: `${SERVICE_OS_WEB}/speed-home`,
+  cleanoutVents: `${SERVICE_OS_WEB}/cleanout-vents-site`,
 }
 
 // Service area — mirrors apps/api/src/config/serviceAreas.js in the
