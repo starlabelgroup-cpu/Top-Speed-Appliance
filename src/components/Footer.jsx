@@ -74,6 +74,8 @@ function Footer() {
           <Link to="/ask-speedy" style={{ display: 'block', lineHeight: 1.9 }}>Ask Speedy AI</Link>
           <Link to="/tell-speedy" style={{ display: 'block', lineHeight: 1.9 }}>Tell Speedy AI</Link>
           <a href="https://topspeedserviceos.com/top-speed-360" target="_blank" rel="noopener noreferrer" style={{ display: 'block', lineHeight: 1.9 }}>Top Speed 360</a>
+          <a href="https://appliance-plus-app.vercel.app" target="_blank" rel="noopener noreferrer" style={{ display: 'block', lineHeight: 1.9 }}>Shop Appliances &amp; Parts — Appliance Plus</a>
+          <a href="https://topspeedserviceos.com/appliance-express" target="_blank" rel="noopener noreferrer" style={{ display: 'block', lineHeight: 1.9 }}>Shops — Appliance Express</a>
           <Link to="/about-us" style={{ display: 'block', lineHeight: 1.9 }}>About Us</Link>
           <Link to="/reviews" style={{ display: 'block', lineHeight: 1.9 }}>Reviews</Link>
           <Link to="/our-technicians" style={{ display: 'block', lineHeight: 1.9 }}>Our Technicians</Link>
