@@ -18,7 +18,7 @@
   flex: 1;
   padding: 12px;
   text-align: center;
-  background: #f0f0f0;
+  background: #dde4ee;
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.9rem;
@@ -106,19 +106,19 @@
 
 .btn-next:hover,
 .btn-confirm:hover {
-  background-color: #ff1a1a;
+  background-color: #e81111;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(209, 0, 0, 0.3);
 }
 
 .btn-back {
-  background-color: #f0f0f0;
+  background-color: #dde4ee;
   color: #111;
   margin-top: 0;
 }
 
 .btn-back:hover {
-  background-color: #e0e0e0;
+  background-color: #c3cedd;
 }
 
 .calendar-nav {
@@ -146,7 +146,7 @@
 }
 
 .nav-btn:hover {
-  background-color: #ff1a1a;
+  background-color: #e81111;
   transform: translateY(-2px);
 }
 
@@ -187,7 +187,7 @@
 }
 
 .calendar-day.available:hover {
-  background-color: #ffe0e0;
+  background-color: #ffc9c9;
   border-color: #d10000;
   transform: scale(1.05);
 }
@@ -200,10 +200,10 @@
 }
 
 .calendar-day.unavailable {
-  background-color: #f9f9f9;
+  background-color: #eceff4;
   color: #ccc;
   cursor: not-allowed;
-  border-color: #e0e0e0;
+  border-color: #c3cedd;
 }
 
 .calendar-day.past {
@@ -236,7 +236,7 @@
 
 .time-slot:hover {
   border-color: #d10000;
-  background-color: #ffe0e0;
+  background-color: #ffc9c9;
   transform: translateY(-2px);
 }
 
@@ -248,7 +248,7 @@
 }
 
 .booking-summary {
-  background-color: #f9f9f9;
+  background-color: #eceff4;
   padding: 20px;
   border-radius: 8px;
   margin-bottom: 20px;
@@ -258,7 +258,7 @@
 .summary-item {
   padding: 10px 0;
   color: #555;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #c3cedd;
 }
 
 .summary-item:last-child {
@@ -274,7 +274,7 @@
   align-items: center;
   justify-content: center;
   min-height: 400px;
-  background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+  background: linear-gradient(135deg, #eceff4 0%, #fff 100%);
   border-radius: 12px;
 }
 
@@ -335,7 +335,7 @@
 }
 
 .confirmation-details {
-  background-color: #f9f9f9;
+  background-color: #eceff4;
   padding: 15px;
   border-radius: 8px;
   text-align: left;

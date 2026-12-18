@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+  background: linear-gradient(135deg, #eceff4 0%, #fff 100%);
 }
 
 .login-card {
@@ -56,7 +56,7 @@
 }
 
 .login-btn:hover {
-  background-color: #ff1a1a;
+  background-color: #e81111;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(209, 0, 0, 0.3);
 }
@@ -160,7 +160,7 @@
 }
 
 .modal-btn:hover {
-  background-color: #ff1a1a;
+  background-color: #e81111;
 }
 
 .modal-note {
@@ -171,7 +171,7 @@
 }
 
 .customer-portal {
-  background-color: #f9f9f9;
+  background-color: #eceff4;
   min-height: 80vh;
   padding: 40px 20px;
 }
@@ -202,7 +202,7 @@
 }
 
 .logout-btn {
-  background-color: #e0e0e0;
+  background-color: #c3cedd;
   color: #111;
   padding: 10px 20px;
   border: none;
@@ -227,7 +227,7 @@
 .tab-btn {
   padding: 12px 20px;
   background-color: white;
-  border: 2px solid #e0e0e0;
+  border: 2px solid #c3cedd;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
@@ -279,7 +279,7 @@
 }
 
 .empty-state-link:hover {
-  background-color: #ff1a1a;
+  background-color: #e81111;
   transform: translateY(-2px);
 }
 
@@ -312,7 +312,7 @@
   align-items: center;
   margin-bottom: 15px;
   padding-bottom: 15px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #c3cedd;
 }
 
 .booking-id,
@@ -346,7 +346,7 @@
 }
 
 .status-cancelled {
-  background-color: #ffebee;
+  background-color: #ffd9de;
   color: #d32f2f;
 }
 
@@ -405,16 +405,16 @@
 }
 
 .action-btn.primary:hover {
-  background-color: #ff1a1a;
+  background-color: #e81111;
 }
 
 .action-btn.secondary {
-  background-color: #f0f0f0;
+  background-color: #dde4ee;
   color: #111;
 }
 
 .action-btn.secondary:hover {
-  background-color: #e0e0e0;
+  background-color: #c3cedd;
 }
 
 .account-settings {
@@ -477,7 +477,7 @@
 .btn-delete {
   width: 100%;
   padding: 12px;
-  background-color: #ffebee;
+  background-color: #ffd9de;
   color: #d32f2f;
   border: 1px solid #d32f2f;
   border-radius: 6px;

@@ -1,6 +1,6 @@
 /* Marketing OS landing pages (Page Studio content rendered at canonical
    .net paths). Palette follows the flagship/.net convention: navy
-   #0A265C / #071f4f, red #E8322E, blue #1280FF; Michroma headlines. */
+   #0A265C / #071f4f, red #d61f26, blue #0a68d8; Michroma headlines. */
 
 .mop-page {
   background: #fff;
@@ -62,7 +62,7 @@
 .mop-terms {
   background: #f2f7ff;
   border: 1px solid #cfe1ff;
-  border-left: 5px solid #1280ff;
+  border-left: 5px solid #0a68d8;
   border-radius: 10px;
   padding: 24px 26px 10px;
   margin-bottom: 16px;
@@ -131,7 +131,7 @@
 }
 
 .mop-btn-primary {
-  background: #e8322e;
+  background: #d61f26;
   color: #fff;
 }
 
@@ -162,7 +162,7 @@
 }
 
 .mop-btn-ghost:hover {
-  border-color: #1280ff;
+  border-color: #0a68d8;
 }
 
 /* ============================================

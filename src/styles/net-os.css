@@ -8,8 +8,8 @@
 :root {
   --os-navy: #0a265c;
   --os-deep: #071f4f;
-  --os-red: #e8322e;
-  --os-blue: #1280ff;
+  --os-red: #d61f26;
+  --os-blue: #0a68d8;
   --os-sky: #35b6ff;
   --os-ink: #10243e;
   --os-muted: #5d7188;
@@ -2035,7 +2035,7 @@
 .os-lockup { display: flex; flex-direction: column; line-height: 1.15; margin-left: 12px; min-width: 0; }
 .os-lockup b { color: #fff; font-size: 16.5px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .os-lockup small { color: #B9CFF2; font-size: 12px; white-space: nowrap; }
-.os-call-btn { flex: none; background: #E8322E; color: #fff !important; border-radius: 999px; padding: 10px 18px; font-weight: 800; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px; }
+.os-call-btn { flex: none; background: #d61f26; color: #fff !important; border-radius: 999px; padding: 10px 18px; font-weight: 800; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 860px) {
   .os-call-btn { margin-left: auto; padding: 9px 14px; }
   .os-lockup b { font-size: 14px; max-width: 132px; }
@@ -2043,7 +2043,7 @@
 }
 
 /* Phase D+ — voice input listening state in the Speedy panel */
-.os-float-input .os-mic-on { background: #E8322E !important; color: #fff !important; animation: os-pulse 1.2s ease-in-out infinite; }
+.os-float-input .os-mic-on { background: #d61f26 !important; color: #fff !important; animation: os-pulse 1.2s ease-in-out infinite; }
 @keyframes os-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.72; transform: scale(1.06); }
@@ -2061,7 +2061,7 @@
 .os-voice-note.os-voice-live { background: #fdecec; border-top-color: #f5c2c0; color: #8c1d18; }
 .os-voice-dot {
   flex: none; width: 9px; height: 9px; border-radius: 50%;
-  background: #E8322E; animation: os-pulse 1.2s ease-in-out infinite;
+  background: #d61f26; animation: os-pulse 1.2s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .os-voice-dot { animation: none; }
@@ -2167,11 +2167,11 @@ body:has(.os-float-panel) .tsw-btn {
 /* ---------- Top Speed Racing motifs (2026-11-24 promote) ---------- */
 
 .ts-header-shield { display: inline-flex; margin-right: 10px; flex: none; }
-.ts-hero-stripes { color: #E94E5C; display: inline-flex; vertical-align: middle; margin-right: 10px; }
+.ts-hero-stripes { color: #d92f3f; display: inline-flex; vertical-align: middle; margin-right: 10px; }
 .ts-eyebrow-icon { display: inline-flex; vertical-align: -3px; margin-right: 7px; }
 .ts-eyebrow-stoplight { display: inline-flex; vertical-align: middle; margin-right: 10px; }
 .ts-track-light { color: #0C1B31; display: inline-flex; margin-right: 12px; margin-top: 4px; flex: none; }
-.ts-city-eyebrow { display: flex; align-items: center; gap: 2px; margin: 0 0 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; color: #E94E5C; }
+.ts-city-eyebrow { display: flex; align-items: center; gap: 2px; margin: 0 0 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; color: #d92f3f; }
 .ts-laurel-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .ts-laurel { color: #1F9D63; display: inline-flex; flex: none; }
 .ts-laurel-flip { transform: scaleX(-1); }
@@ -2180,7 +2180,7 @@ body:has(.os-float-panel) .tsw-btn {
 .ts-footer-shield { display: inline-flex; flex: none; }
 
 .ts-fleet { background: #F4F7FB; border-bottom: 1px solid #D8E2F2; padding: 44px 20px 40px; text-align: center; }
-.ts-fleet-eyebrow { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E94E5C; }
+.ts-fleet-eyebrow { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #d92f3f; }
 .ts-fleet h2 { margin: 0 0 26px; color: #0C1B31; font-size: clamp(22px, 3.4vw, 32px); }
 .ts-fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; max-width: 880px; margin: 0 auto; }
 .ts-fleet-tile { margin: 0; background: #fff; border: 1.5px solid #D8E2F2; border-radius: 14px; padding: 16px 8px 12px; }
@@ -2188,7 +2188,7 @@ body:has(.os-float-panel) .tsw-btn {
 .ts-fleet-tile figcaption { margin-top: 8px; font-size: 13px; font-weight: 600; color: #0C1B31; }
 
 /* --- Account landing pages (2026-11-30) --- */
-.al-eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E94E5C;margin:26px 0 6px}
+.al-eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d92f3f;margin:26px 0 6px}
 .al-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
 .al-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
 .al-card{background:#0d1b31;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px}
@@ -2562,7 +2562,7 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
 .call-now { flex: none; white-space: nowrap; }
 .os-lockup small { color: #dceBFF; font-weight: 600; font-size: 12.5px; }
 .header-strip .book-now-btn {
-  background: linear-gradient(180deg, #e8322e 0%, #b91c1c 100%);
+  background: linear-gradient(180deg, #d61f26 0%, #b91c1c 100%);
   color: #fff;
   font-weight: 800;
   border: 1px solid #ffb3b3;

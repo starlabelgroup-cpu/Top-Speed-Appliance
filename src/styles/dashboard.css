@@ -1,6 +1,6 @@
 /* === Dashboard Styles === */
 .dashboard {
-  background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+  background: linear-gradient(135deg, #e8ecf2 0%, #fafafa 100%);
   min-height: 100vh;
   padding: 40px 20px;
 }
@@ -91,7 +91,7 @@
 
 .tab-button {
   padding: 12px 24px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid #c3cedd;
   background: #fff;
   color: #666;
   border-radius: 6px;
@@ -181,7 +181,7 @@
   top: 50%;
   width: 45%;
   height: 1px;
-  background: #e0e0e0;
+  background: #c3cedd;
 }
 
 .divider::before {
@@ -212,7 +212,7 @@
 
 .form-input {
   padding: 12px 16px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid #c3cedd;
   border-radius: 6px;
   font-size: 0.95rem;
   font-family: inherit;
@@ -322,7 +322,7 @@
 
 .cancel-button,
 .close-button {
-  background: #f0f0f0;
+  background: #dde4ee;
   color: #333;
   padding: 12px 28px;
   border: none;
@@ -334,11 +334,11 @@
 
 .cancel-button:hover,
 .close-button:hover {
-  background: #e0e0e0;
+  background: #c3cedd;
 }
 
 .profile-display {
-  background: #f9f9f9;
+  background: #eceff4;
   padding: 25px;
   border-radius: 8px;
   border-left: 4px solid #d10000;
@@ -348,7 +348,7 @@
   display: flex;
   justify-content: space-between;
   padding: 15px 0;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #c3cedd;
   align-items: center;
 }
 
@@ -387,8 +387,8 @@
 }
 
 .appointment-card {
-  background: #f9f9f9;
-  border: 2px solid #e0e0e0;
+  background: #eceff4;
+  border: 2px solid #c3cedd;
   border-radius: 8px;
   padding: 25px;
   transition: all 0.3s;
@@ -470,12 +470,12 @@
 }
 
 .cancel-appointment-button {
-  background: #f0f0f0;
+  background: #dde4ee;
   color: #d10000;
 }
 
 .cancel-appointment-button:hover {
-  background: #e0e0e0;
+  background: #c3cedd;
 }
 
 /* === AI Assistant Section === */
@@ -497,8 +497,8 @@
 }
 
 .ai-feature-card {
-  background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
-  border: 2px solid #e0e0e0;
+  background: linear-gradient(135deg, #fff 0%, #eceff4 100%);
+  border: 2px solid #c3cedd;
   border-radius: 12px;
   padding: 30px;
   text-align: center;
@@ -548,7 +548,7 @@
 }
 
 .ai-benefits {
-  background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+  background: linear-gradient(135deg, #fff 0%, #eceff4 100%);
   border-left: 4px solid #d10000;
   padding: 30px;
   border-radius: 8px;
@@ -600,10 +600,10 @@
 .feature-item {
   display: flex;
   gap: 15px;
-  background: #f9f9f9;
+  background: #eceff4;
   padding: 20px;
   border-radius: 8px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid #c3cedd;
   transition: all 0.3s;
 }
 
@@ -718,7 +718,7 @@
 }
 
 .notification-error {
-  background: #ffebee;
+  background: #ffd9de;
   color: #b71c1c;
   border-left: 4px solid #b71c1c;
 }
