@@ -2135,10 +2135,81 @@ body:has(.os-float-panel) .tsw-btn {
   font-size: 5.3cqw;
   letter-spacing: 0.02em;
   line-height: 1;
+  white-space: nowrap;
   pointer-events: none;
 }
 /* Homepage poster-grid cell: clip the band to the poster's rounded corners */
 .os-poster-cell { border-radius: 14px; overflow: hidden; }
+
+/* Poster fleet (2026-12-18, PT-667): the rest of the 2026 poster set carries
+   the same baked wrong phone (954-931-7997) in its own call band. Band
+   heights measured per creative from the asset files — each overlay covers
+   exactly that creative's baked band, no more:
+     .band-p130  — 960x1200 .webp set (fridge-not-cooling / same-day /
+                   washer-dryer / ask-speedy): baked band = bottom 13.0%
+     .band-p106  — 1200x1500 .jpg set (book-now / washer-dryer /
+                   high-performance / fast-reliable / fridge-not-cooling /
+                   fix-fast / same-day / refrigerator / dishwasher / dryer /
+                   oven-range / freezer-ice / commercial): bottom 10.6%
+     .band-p1125 — 1200x1200 .jpg set (microwave-disposal / installation /
+                   track / speedy): bottom 11.25%
+   (The cities creative's 11.4% band stays the .ts-call-band default above.) */
+.ts-band-poster .ts-call-band.band-p130 { height: 13%; font-size: 7.5cqw; }
+.ts-band-poster .ts-call-band.band-p106 { height: 10.6%; font-size: 6.8cqw; }
+.ts-band-poster .ts-call-band.band-p1125 { height: 11.25%; font-size: 7cqw; }
+/* Service-page banners (1200x675 page-*.webp): same baked band, measured
+   bottom 13.04%; the wide aspect makes the band only ~7.3cqw tall, so the
+   type runs at the cities band's scale (5.6cqw). */
+.ts-band-poster .ts-call-band.band-p130w { height: 13.04%; font-size: 5.6cqw; }
+
+/* Diagnostic posters (1200x800): no band — the wrong number sits in gold
+   type on the navy panel, bottom-left (webp: y 84.9%–90.9%, x 4.3%–29.0%;
+   jpg: y 84.0%–89.0%, x 4.5%–26.0%). A navy patch in each panel's own
+   sampled colour covers exactly the number and restates the call line in
+   the poster's gold; the BOOK NOW button above and the
+   topspeedappliance.net line below (webp from 93.9%, jpg from 93.1%)
+   stay visible. Rendered inside a .ts-band-poster wrapper. */
+.ts-diag-cover {
+  position: absolute;
+  left: 1.5%;
+  width: 50%;
+  color: #f4a901;
+  display: flex;
+  align-items: center;
+  padding-left: 2.5%;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: 3.3cqw;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ts-diag-cover.diag-webp { top: 82.8%; height: 10.2%; background: #092a6a; }
+.ts-diag-cover.diag-jpg { top: 81.8%; height: 10.2%; background: #0b2759; }
+
+/* Oven poster (1200x1200): the wrong number is one gold line —
+   "CALL 954-931-7997 — TOPSPEEDAPPLIANCE.NET" — at the foot of the black
+   lower panel (measured y 94.1%–95.7%, x 22.2%–77.7%). A black strip
+   covers just that line; the tagline above it (ends at 89.9%) stays
+   visible. Rendered inside a .ts-band-poster wrapper. */
+.ts-oven-cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 91.5%;
+  height: 7%;
+  background: #000;
+  color: #f4a901;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: 4.2cqw;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
 
 /* Homepage 2026 poster set — exactly the six mockup posters, each rendered
    WHOLE at natural aspect (baked-text graphics are never cover-cropped).

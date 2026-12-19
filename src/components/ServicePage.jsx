@@ -5,6 +5,7 @@ import '../styles/service-and-city-pages.css'
 import ServiceBookButton from './ServiceBookButton'
 import LibraryAd from './LibraryAd'
 import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from './AdSlots'
+import { posterCoverFor, POSTER_COVER_TEXT } from '../utils/posterCover'
 
 /**
  * ServicePage Component
@@ -593,6 +594,9 @@ const ServicePageComponent = ({ service }) => {
     : null
   const attrQs = useAttributionSearch()
   const config = SERVICE_CONFIG[service] || SERVICE_CONFIG.washer
+  // The commercial config's poster carries the baked wrong phone
+  // (954-931-7997) — cover with the measured live overlay (PT-667).
+  const cover = posterCoverFor(config.image)
   const pricing = config.pricing || {
     label: 'Service Fee',
     amount: SERVICE_FEE,
@@ -646,8 +650,11 @@ const ServicePageComponent = ({ service }) => {
   return (
     <div className="service-page">
       {config.image && (
-        <figure className={`ts-poster ${config.imageMode === 'poster' ? 'ts-poster-graphic' : 'ts-poster-photo'}`}>
+        <figure className={`ts-poster ${config.imageMode === 'poster' ? 'ts-poster-graphic' : 'ts-poster-photo'}${cover ? ' ts-band-poster' : ''}`}>
           <img src={config.image} alt={config.imageAlt} />
+          {cover && (
+            <span className={cover} aria-hidden="true">{POSTER_COVER_TEXT}</span>
+          )}
         </figure>
       )}
       <section className="service-hero">

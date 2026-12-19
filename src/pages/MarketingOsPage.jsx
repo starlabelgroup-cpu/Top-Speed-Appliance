@@ -4,6 +4,7 @@ import { SERVICE_OS_API_BASE, openSpeedy } from '../lib/serviceOs'
 import { BOOKING_CONFIG } from '../config/bookingConfig'
 import ServiceBookButton from '../components/ServiceBookButton'
 import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from '../components/AdSlots'
+import { posterCoverFor, POSTER_COVER_TEXT } from '../utils/posterCover'
 import { useSeo } from '../utils/useSeo'
 import '../styles/marketing-os-page.css'
 
@@ -101,12 +102,13 @@ function Section({ section, banner }) {
               </a>
             </div>
             {banner ? (
-              <figure className={`ts-poster ${banner.mode === 'graphic' ? 'ts-poster-graphic' : 'ts-poster-photo'}${banner.src.includes('visual-cities') ? ' ts-band-poster' : ''}`}>
+              <figure className={`ts-poster ${banner.mode === 'graphic' ? 'ts-poster-graphic' : 'ts-poster-photo'}${posterCoverFor(banner.src) ? ' ts-band-poster' : ''}`}>
                 <img src={banner.src} alt={heading || 'Top Speed Appliance'} />
-                {/* The cities creative's baked call band carries the wrong
-                    phone (954-931-7997) — cover it with the live band. */}
-                {banner.src.includes('visual-cities') && (
-                  <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+                {/* Graphic banners (cities / freezer-ice / commercial
+                    posters) carry the baked wrong phone (954-931-7997) —
+                    cover each with its measured live overlay (PT-667). */}
+                {posterCoverFor(banner.src) && (
+                  <span className={posterCoverFor(banner.src)} aria-hidden="true">{POSTER_COVER_TEXT}</span>
                 )}
               </figure>
             ) : null}

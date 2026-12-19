@@ -3,6 +3,7 @@ import '../styles/service-and-city-pages.css'
 import { BOOKING_CONFIG } from '../config/bookingConfig'
 import ServiceBookButton from '../components/ServiceBookButton'
 import { SERVICE_OS_LINKS, openSpeedy } from '../lib/serviceOs'
+import { posterCoverFor, POSTER_COVER_TEXT } from '../utils/posterCover'
 
 const INFO_PAGES = {
   pricing: {
@@ -395,16 +396,17 @@ const INFO_PAGES = {
 
 function InfoPage({ page }) {
   const config = INFO_PAGES[page]
+  // Carrier posters (cities / diagnostic / fast-reliable configs) carry
+  // the baked wrong phone — cover with the measured live overlay (PT-667).
+  const cover = posterCoverFor(config.image)
 
   return (
     <div className="service-page">
       {config.image && (
-        <figure className={`ts-poster ${config.imageMode === 'poster' ? 'ts-poster-graphic' : 'ts-poster-photo'}${config.image.includes('visual-cities') ? ' ts-band-poster' : ''}`}>
+        <figure className={`ts-poster ${config.imageMode === 'poster' ? 'ts-poster-graphic' : 'ts-poster-photo'}${cover ? ' ts-band-poster' : ''}`}>
           <img src={config.image} alt={config.imageAlt} />
-          {/* The cities creative's baked call band carries the wrong phone
-              (954-931-7997) — cover it with the live band, public number. */}
-          {config.image.includes('visual-cities') && (
-            <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+          {cover && (
+            <span className={cover} aria-hidden="true">{POSTER_COVER_TEXT}</span>
           )}
         </figure>
       )}

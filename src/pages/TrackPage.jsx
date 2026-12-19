@@ -111,8 +111,12 @@ export default function TrackPage() {
   return (
     <div className="os-page">
       <div className="os-wrap">
-        <figure className="ts-poster ts-poster-graphic ts-poster-slim">
+        {/* Track poster carries the baked wrong phone (954-931-7997) in
+            its bottom band (1200x1200: bottom 11.25%) — covered by the
+            live band with the public number (PT-667). */}
+        <figure className="ts-poster ts-poster-graphic ts-poster-slim ts-band-poster">
           <img src="/visuals/visual-track.jpg" alt="Track your Top Speed Appliance technician" />
+          <span className="ts-call-band band-p1125" aria-hidden="true">CALL NOW · 844-460-7038</span>
         </figure>
         <div className="os-book-head">
           <span className="ts-track-light" aria-hidden="true"><RacingIcon name="stoplight" size={28} /></span>

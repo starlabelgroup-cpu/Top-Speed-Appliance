@@ -1,6 +1,25 @@
 import React from 'react'
 import { SERVICE_OS_LINKS } from '../lib/serviceOs'
 import { AdSection, FlyRotationSlot } from '../components/AdSlots'
+import { posterCoverFor, POSTER_COVER_TEXT } from '../utils/posterCover'
+
+const POSTER_IMG_STYLE = { width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }
+
+// One poster from the 2026 set. Most posters carry the WRONG phone
+// (954-931-7997) baked into their artwork; posterCoverFor() returns the
+// measured cover for a carrier and the baked number is covered with the
+// live overlay restating the public number (PT-667). Clean posters
+// (logo, hero) render bare.
+function PosterImg({ src, alt }) {
+  const cover = posterCoverFor(src)
+  if (!cover) return <img src={src} alt={alt} loading="lazy" style={POSTER_IMG_STYLE} />
+  return (
+    <span className="ts-band-poster" style={{ borderRadius: 14, overflow: 'hidden' }}>
+      <img src={src} alt={alt} loading="lazy" style={POSTER_IMG_STYLE} />
+      <span className={cover} aria-hidden="true">{POSTER_COVER_TEXT}</span>
+    </span>
+  )
+}
 
 /**
  * Media OS / Top Speed 360 — Figma frame 05.
@@ -156,34 +175,30 @@ export default function MediaPage() {
           designed in the Top Speed racing-flag system. Every poster carries the real number: 844-460-7038.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14, marginTop: 16 }}>
-              <img src="/visuals/visual-logo.jpg" alt="Top Speed Appliance Repair logo — The Faster, The Better" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-hero.jpg" alt="Appliance Broken? Book Same-Day Repair — Broward County" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-book-now.jpg" alt="Appliance Broken? Book Now" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-oven.jpg" alt="Book Now Online Today — Affordable Appliance Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-washer-dryer.jpg" alt="Washer or Dryer Not Working? We fix it FAST" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-high-performance.jpg" alt="High-Performance Appliance Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-fast-reliable.jpg" alt="Fast, Reliable, Professional" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-fridge-not-cooling.jpg" alt="Fridge Not Cooling?" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-fix-fast.jpg" alt="Appliance Broken? We Fix It Fast" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-same-day.jpg" alt="Same-Day Appliance Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-refrigerator.jpg" alt="Refrigerator Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-dishwasher.jpg" alt="Dishwasher Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-dryer.jpg" alt="Dryer Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-oven-range.jpg" alt="Oven & Range Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-freezer-ice.jpg" alt="Freezer & Ice Maker" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-microwave-disposal.jpg" alt="Microwave & Disposal Repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-installation.jpg" alt="New Appliance? We Install It Right" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-commercial.jpg" alt="Commercial Appliance Repair — restaurants, hotels, laundromats" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-diagnostic.jpg" alt="$99 Diagnostic — credited toward your repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-track.jpg" alt="Track My Tech — live tracking on every job" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-speedy.jpg" alt="Ask Speedy AI — book in about a minute" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              {/* Cities creative (jpg): baked call band carries the wrong
-                  phone (954-931-7997) — wrapped so the live .ts-call-band
-                  overlay covers it with the public number. */}
-              <span className="ts-band-poster" style={{ borderRadius: 14, overflow: 'hidden' }}>
-                <img src="/visuals/visual-cities.jpg" alt="Serving 12 Broward Cities — call 844-460-7038" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-                <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
-              </span>
+              <PosterImg src="/visuals/visual-logo.jpg" alt="Top Speed Appliance Repair logo — The Faster, The Better" />
+              <PosterImg src="/visuals/visual-hero.jpg" alt="Appliance Broken? Book Same-Day Repair — Broward County" />
+              <PosterImg src="/visuals/visual-book-now.jpg" alt="Appliance Broken? Book Now" />
+              <PosterImg src="/visuals/visual-oven.jpg" alt="Book Now Online Today — Affordable Appliance Repair" />
+              <PosterImg src="/visuals/visual-washer-dryer.jpg" alt="Washer or Dryer Not Working? We fix it FAST" />
+              <PosterImg src="/visuals/visual-high-performance.jpg" alt="High-Performance Appliance Repair" />
+              <PosterImg src="/visuals/visual-fast-reliable.jpg" alt="Fast, Reliable, Professional" />
+              <PosterImg src="/visuals/visual-fridge-not-cooling.jpg" alt="Fridge Not Cooling?" />
+              <PosterImg src="/visuals/visual-fix-fast.jpg" alt="Appliance Broken? We Fix It Fast" />
+              <PosterImg src="/visuals/visual-same-day.jpg" alt="Same-Day Appliance Repair" />
+              <PosterImg src="/visuals/visual-refrigerator.jpg" alt="Refrigerator Repair" />
+              <PosterImg src="/visuals/visual-dishwasher.jpg" alt="Dishwasher Repair" />
+              <PosterImg src="/visuals/visual-dryer.jpg" alt="Dryer Repair" />
+              <PosterImg src="/visuals/visual-oven-range.jpg" alt="Oven & Range Repair" />
+              <PosterImg src="/visuals/visual-freezer-ice.jpg" alt="Freezer & Ice Maker" />
+              <PosterImg src="/visuals/visual-microwave-disposal.jpg" alt="Microwave & Disposal Repair" />
+              <PosterImg src="/visuals/visual-installation.jpg" alt="New Appliance? We Install It Right" />
+              <PosterImg src="/visuals/visual-commercial.jpg" alt="Commercial Appliance Repair — restaurants, hotels, laundromats" />
+              <PosterImg src="/visuals/visual-diagnostic.jpg" alt="$99 Diagnostic — credited toward your repair" />
+              <PosterImg src="/visuals/visual-track.jpg" alt="Track My Tech — live tracking on every job" />
+              <PosterImg src="/visuals/visual-speedy.jpg" alt="Ask Speedy AI — book in about a minute" />
+              {/* Cities creative (jpg): same baked wrong phone — covered
+                  by PosterImg's live overlay like every carrier above. */}
+              <PosterImg src="/visuals/visual-cities.jpg" alt="Serving 12 Broward Cities — call 844-460-7038" />
         </div>
         <p className="os-media-flywheel">
           Every video, story and event ends in the same flywheel: watch → learn → book → track →

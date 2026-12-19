@@ -236,10 +236,26 @@ export default function HomePage() {
           <p className="os-eyebrow">From the field &nbsp;•&nbsp; The 2026 Poster Set</p>
           <h2 className="os-h2">Real repairs. One fast call — 844-460-7038.</h2>
           <div className="os-poster-grid">
-              <img className="os-poster-img" src="/visuals/visual-fridge-not-cooling.webp" alt="Fridge Not Cooling? Emergency service available — call 844-460-7038" loading="lazy" />
-              <img className="os-poster-img" src="/visuals/visual-same-day.webp" alt="Same-Day Appliance Repair — Top Speed Appliance poster" loading="lazy" />
-              <img className="os-poster-img" src="/visuals/visual-washer-dryer.webp" alt="Washer or Dryer Not Working? We fix it FAST — call 844-460-7038" loading="lazy" />
-              <img className="os-poster-img" src="/visuals/visual-ask-speedy.webp" alt="Ask Speedy AI — book in about a minute, photo diagnosis and instant booking" loading="lazy" />
+              {/* The 960x1200 poster set carries the same baked wrong phone
+                  (954-931-7997) in its bottom band (measured: bottom
+                  13.0%) — covered by the live band with the public number,
+                  same treatment as the cities creative below (PT-667). */}
+              <span className="ts-band-poster os-poster-cell">
+                <img className="os-poster-img" src="/visuals/visual-fridge-not-cooling.webp" alt="Fridge Not Cooling? Emergency service available — call 844-460-7038" loading="lazy" />
+                <span className="ts-call-band band-p130" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
+              <span className="ts-band-poster os-poster-cell">
+                <img className="os-poster-img" src="/visuals/visual-same-day.webp" alt="Same-Day Appliance Repair — Top Speed Appliance poster" loading="lazy" />
+                <span className="ts-call-band band-p130" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
+              <span className="ts-band-poster os-poster-cell">
+                <img className="os-poster-img" src="/visuals/visual-washer-dryer.webp" alt="Washer or Dryer Not Working? We fix it FAST — call 844-460-7038" loading="lazy" />
+                <span className="ts-call-band band-p130" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
+              <span className="ts-band-poster os-poster-cell">
+                <img className="os-poster-img" src="/visuals/visual-ask-speedy.webp" alt="Ask Speedy AI — book in about a minute, photo diagnosis and instant booking" loading="lazy" />
+                <span className="ts-call-band band-p130" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
               {/* Cities creative: its baked call band carries the WRONG
                   phone (954-931-7997). Covered by the live .ts-call-band
                   overlay with the public number — same fix as CityPage
@@ -248,7 +264,13 @@ export default function HomePage() {
                 <img className="os-poster-img" src="/visuals/visual-cities.webp" alt="Serving 65 cities across South Florida — Top Speed Appliance — call 844-460-7038" loading="lazy" />
                 <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
               </span>
-              <img className="os-poster-img" src="/visuals/visual-diagnostic.webp" alt="$99 diagnostic, credited toward your repair — Top Speed Appliance" loading="lazy" />
+              {/* Diagnostic poster: no band — the wrong number sits in
+                  gold type on the navy panel. The navy .ts-diag-cover
+                  patch covers exactly the number (PT-667). */}
+              <span className="ts-band-poster os-poster-cell">
+                <img className="os-poster-img" src="/visuals/visual-diagnostic.webp" alt="$99 diagnostic, credited toward your repair — Top Speed Appliance" loading="lazy" />
+                <span className="ts-diag-cover diag-webp" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
           </div>
         </div>
       </section>

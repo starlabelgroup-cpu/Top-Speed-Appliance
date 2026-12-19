@@ -69,8 +69,12 @@ function ServiceDirectoryPage() {
         </div>
       </section>
 
-      <figure className="ts-poster ts-poster-graphic">
+      {/* Same-day poster carries the baked wrong phone (954-931-7997) in
+          its bottom band (960x1200: bottom 13.0%) — covered by the live
+          band with the public number (PT-667). */}
+      <figure className="ts-poster ts-poster-graphic ts-band-poster">
         <img src="/visuals/visual-same-day.webp" alt="Top Speed Appliance — same-day appliance repair" />
+        <span className="ts-call-band band-p130" aria-hidden="true">CALL NOW · 844-460-7038</span>
       </figure>
 
       <div className="ts-search-wrap">

@@ -19,6 +19,7 @@ import {
 import { titleCase } from '../utils/slug'
 import { useSeo } from '../utils/useSeo'
 import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from '../components/AdSlots'
+import { posterCoverFor, POSTER_COVER_TEXT } from '../utils/posterCover'
 import '../styles/seo-leads.css'
 
 function safeOrigin() {
@@ -473,12 +474,13 @@ export default function SeoLandingPage() {
           )}
         </div>
 
-        <figure className={`ts-poster ${banner.mode === 'graphic' ? 'ts-poster-graphic' : 'ts-poster-photo'}${banner.src.includes('visual-cities') ? ' ts-band-poster' : ''}`}>
+        <figure className={`ts-poster ${banner.mode === 'graphic' ? 'ts-poster-graphic' : 'ts-poster-photo'}${posterCoverFor(banner.src) ? ' ts-band-poster' : ''}`}>
           <img src={banner.src} alt={pageHeading} />
-          {/* The cities creative's baked call band carries the wrong phone
-              (954-931-7997) — cover it with the live band, public number. */}
-          {banner.src.includes('visual-cities') && (
-            <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+          {/* Graphic banners (cities / freezer-ice / commercial posters)
+              carry the baked wrong phone (954-931-7997) — cover each with
+              its measured live overlay, public number (PT-667). */}
+          {posterCoverFor(banner.src) && (
+            <span className={posterCoverFor(banner.src)} aria-hidden="true">{POSTER_COVER_TEXT}</span>
           )}
         </figure>
       </section>
