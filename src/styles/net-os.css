@@ -2107,6 +2107,39 @@ body:has(.os-float-panel) .tsw-btn {
 /* Slim feature graphic for utility pages */
 .ts-poster-slim { max-width: 720px; }
 
+/* Cities-creative call band (Ramone 2026-12-18 "Ok for all" — the PT-660
+   city-page fix extended to every surface): the shared visual-cities
+   creative (webp + jpg) carries the WRONG phone baked into its black call
+   band — 954-931-7997, the Turbo/Cleanout Vents number. Every surface
+   that renders that creative covers the band with this live text band
+   carrying the public Top Speed number, 844-460-7038, in the same gold
+   condensed style (the pattern first shipped on CityPage as
+   .ts-city-poster in service-and-city-pages.css). Band geometry matches
+   the creative (black band = bottom ~11% of the 1200x800 image); the
+   font size rides the figure width via container units so it tracks the
+   baked text at every viewport. */
+.ts-band-poster { position: relative; container-type: inline-size; display: block; align-self: start; }
+.ts-band-poster .ts-call-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 11.4%;
+  background: #000;
+  color: #f4a901;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: clamp(17px, 4.6vw, 56px);
+  font-size: 5.3cqw;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+/* Homepage poster-grid cell: clip the band to the poster's rounded corners */
+.os-poster-cell { border-radius: 14px; overflow: hidden; }
+
 /* Homepage 2026 poster set — exactly the six mockup posters, each rendered
    WHOLE at natural aspect (baked-text graphics are never cover-cropped).
    Grid: 3 columns desktop, 2 tablet, 1 phone; fluid, no horizontal overflow. */

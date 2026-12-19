@@ -240,7 +240,14 @@ export default function HomePage() {
               <img className="os-poster-img" src="/visuals/visual-same-day.webp" alt="Same-Day Appliance Repair — Top Speed Appliance poster" loading="lazy" />
               <img className="os-poster-img" src="/visuals/visual-washer-dryer.webp" alt="Washer or Dryer Not Working? We fix it FAST — call 844-460-7038" loading="lazy" />
               <img className="os-poster-img" src="/visuals/visual-ask-speedy.webp" alt="Ask Speedy AI — book in about a minute, photo diagnosis and instant booking" loading="lazy" />
-              <img className="os-poster-img" src="/visuals/visual-cities.webp" alt="Serving 65 cities across South Florida — Top Speed Appliance" loading="lazy" />
+              {/* Cities creative: its baked call band carries the WRONG
+                  phone (954-931-7997). Covered by the live .ts-call-band
+                  overlay with the public number — same fix as CityPage
+                  (PT-660), extended fleet-wide 2026-12-18. */}
+              <span className="ts-band-poster os-poster-cell">
+                <img className="os-poster-img" src="/visuals/visual-cities.webp" alt="Serving 65 cities across South Florida — Top Speed Appliance — call 844-460-7038" loading="lazy" />
+                <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
               <img className="os-poster-img" src="/visuals/visual-diagnostic.webp" alt="$99 diagnostic, credited toward your repair — Top Speed Appliance" loading="lazy" />
           </div>
         </div>

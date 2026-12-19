@@ -399,8 +399,13 @@ function InfoPage({ page }) {
   return (
     <div className="service-page">
       {config.image && (
-        <figure className={`ts-poster ${config.imageMode === 'poster' ? 'ts-poster-graphic' : 'ts-poster-photo'}`}>
+        <figure className={`ts-poster ${config.imageMode === 'poster' ? 'ts-poster-graphic' : 'ts-poster-photo'}${config.image.includes('visual-cities') ? ' ts-band-poster' : ''}`}>
           <img src={config.image} alt={config.imageAlt} />
+          {/* The cities creative's baked call band carries the wrong phone
+              (954-931-7997) — cover it with the live band, public number. */}
+          {config.image.includes('visual-cities') && (
+            <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+          )}
         </figure>
       )}
       <section className="service-hero">

@@ -177,7 +177,13 @@ export default function MediaPage() {
               <img src="/visuals/visual-diagnostic.jpg" alt="$99 Diagnostic — credited toward your repair" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
               <img src="/visuals/visual-track.jpg" alt="Track My Tech — live tracking on every job" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
               <img src="/visuals/visual-speedy.jpg" alt="Ask Speedy AI — book in about a minute" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
-              <img src="/visuals/visual-cities.jpg" alt="Serving 12 Broward Cities" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
+              {/* Cities creative (jpg): baked call band carries the wrong
+                  phone (954-931-7997) — wrapped so the live .ts-call-band
+                  overlay covers it with the public number. */}
+              <span className="ts-band-poster" style={{ borderRadius: 14, overflow: 'hidden' }}>
+                <img src="/visuals/visual-cities.jpg" alt="Serving 12 Broward Cities — call 844-460-7038" loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }} />
+                <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+              </span>
         </div>
         <p className="os-media-flywheel">
           Every video, story and event ends in the same flywheel: watch → learn → book → track →

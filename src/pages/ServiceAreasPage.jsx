@@ -93,8 +93,11 @@ export default function ServiceAreasPage() {
             Use these pages for Google search, online directories, and QR stickers. Each link is optimized for local intent and includes fast booking options.
           </p>
 
-          <figure className="ts-poster ts-poster-graphic">
-            <img src="/visuals/visual-cities.webp" alt="Top Speed Appliance — serving 12 Broward cities" />
+          <figure className="ts-poster ts-poster-graphic ts-band-poster">
+            <img src="/visuals/visual-cities.webp" alt="Top Speed Appliance — serving 12 Broward cities — call 844-460-7038" />
+            {/* Baked call band on this creative carries the wrong phone
+                (954-931-7997) — covered by the live band, public number. */}
+            <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
           </figure>
           <div className="seo-leads-hero-actions">
             <button type="button" className="cta-button seo-leads-hero-cta" onClick={openSpeedy}>Book Online</button>

@@ -101,8 +101,13 @@ function Section({ section, banner }) {
               </a>
             </div>
             {banner ? (
-              <figure className={`ts-poster ${banner.mode === 'graphic' ? 'ts-poster-graphic' : 'ts-poster-photo'}`}>
+              <figure className={`ts-poster ${banner.mode === 'graphic' ? 'ts-poster-graphic' : 'ts-poster-photo'}${banner.src.includes('visual-cities') ? ' ts-band-poster' : ''}`}>
                 <img src={banner.src} alt={heading || 'Top Speed Appliance'} />
+                {/* The cities creative's baked call band carries the wrong
+                    phone (954-931-7997) — cover it with the live band. */}
+                {banner.src.includes('visual-cities') && (
+                  <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
+                )}
               </figure>
             ) : null}
           </div>
