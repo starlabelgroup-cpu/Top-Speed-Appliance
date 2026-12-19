@@ -4,6 +4,7 @@ import { openSpeedy, useAttributionSearch, withAttribution } from '../lib/servic
 import '../styles/service-and-city-pages.css'
 import ServiceBookButton from './ServiceBookButton'
 import LibraryAd from './LibraryAd'
+import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from './AdSlots'
 
 /**
  * ServicePage Component
@@ -637,7 +638,7 @@ const ServicePageComponent = ({ service }) => {
         Call to Book: {PHONE_DISPLAY}
       </a>
       <a href="https://wa.me/19549317997?text=Hi%20Top%20Speed%20Appliance%2C%20I%20need%20appliance%20repair" className="cta-button cta-wa" target="_blank" rel="noopener noreferrer">
-        Chat on WhatsApp
+        <svg className="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 0 0-7.2 12.7L3.6 20.4l4.2-1.1A8.4 8.4 0 1 0 12 3.6z"/><g transform="translate(5.4 5.2) scale(0.55)"><path d="M5.2 4h3.4l1.4 4.2-2.1 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.1L20 15.4v3.4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z"/></g></svg> Chat on WhatsApp
       </a>
     </div>
   )
@@ -805,6 +806,15 @@ const ServicePageComponent = ({ service }) => {
           from the Service OS Ads Library for this service. Renders
           nothing when the library returns no ad. */}
       <LibraryAd slot="service" service={service} />
+
+      {/* Ad placements (2026-12-18 "Everything"): one Ad Updates card
+          + one live FlyStream rotation unit per service page. */}
+      <AdSection>
+        <TopsUpdatesSlot placement="home" layout="card" />
+      </AdSection>
+      <AdSection>
+        <FlyRotationSlot />
+      </AdSection>
 
       <section className="service-final-cta">
         <h2>Contact Top Speed Appliance Today</h2>

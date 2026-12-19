@@ -794,3 +794,26 @@
     font-size: 1.5rem;
   }
 }
+
+/* Malfunction fix 2026-12-18 (#16): the booking form's submit
+   button (.submit-button in Booking.jsx) had no CSS anywhere and
+   rendered as the plain grey browser default. It now matches the
+   site's red pill buttons (.os-btn-red pattern). */
+.submit-button {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  min-height: 52px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #d61f26;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.submit-button:hover { background: #b91c1c; transform: translateY(-1px); }
+.submit-button:disabled { opacity: 0.6; cursor: wait; transform: none; }

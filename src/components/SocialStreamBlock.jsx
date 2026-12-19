@@ -106,9 +106,15 @@ export default function SocialStreamBlock() {
   }, [])
 
   const feedPosts = (feed && feed.posts) || []
-  const adPosts = (ads && ads.posts) || []
+  // Malfunction fix 2026-12-18: the ads stream overlaps the feed — the
+  // same "Posts by Pepper" posts were rendering twice on every page
+  // (once under "Latest from Top Speed", again under "Top Speed Ads").
+  // Each post now appears ONCE per page: ads-stream posts already shown
+  // in the feed section are filtered out of the ads section.
+  const feedIds = new Set(feedPosts.map((p) => p.id))
+  const adPosts = ((ads && ads.posts) || []).filter((p) => !feedIds.has(p.id))
   const offers = (ads && ads.offers) || []
-  if (!feedPosts.length && !adPosts.length) return null
+  if (!feedPosts.length && !adPosts.length && !offers.length) return null
 
   return (
     <>
@@ -124,7 +130,7 @@ export default function SocialStreamBlock() {
           </div>
         </section>
       ) : null}
-      {adPosts.length ? (
+      {adPosts.length || offers.length ? (
         <section className="tssb" aria-label="Top Speed Ads — offers and latest ads">
           <div className="tssb-head">
             <h2>Top Speed Ads — straight offers, real posts</h2>

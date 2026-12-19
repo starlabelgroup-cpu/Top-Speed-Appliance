@@ -171,17 +171,46 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
   }
 }
     </style>
+    <style data-mf="pill-row">
+/* Malfunction fix 2026-12-18 (Ramone's 360px screenshots): the two
+   floating pills (Offers & Promos .tsp-btn, Tell Speedy .os-float-btn)
+   rendered at different heights/sizes and overlapped section headings
+   and cards. Pin them as ONE flush row: same bottom, same height,
+   compact padding — directly above the mobile sticky bar on phones,
+   bottom corners on larger screens. */
+.tsp-btn, .os-float-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .tsp-btn, .os-float-btn {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+}
+    </style>
   </head>
   <body>
     <div id="root"></div>
-    <!-- Ad Updates slots (Area 153) — static template slots OUTSIDE #root,
-         so React hydration can never discard them. The Ad Updates embed
-         fills them in place; the explicit footer slot also stops the
-         embed auto-inserting a banner inside the React tree. -->
-    <div class="ad-updates-stack" style="max-width:1060px;margin:0 auto;padding:0 16px">
-      <div data-tops-updates data-placement="home" data-layout="leaderboard" style="margin:14px auto"></div>
-      <div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto"></div>
-    </div>
+    <!-- Ad Updates footer slot (Area 153) — ONE static template slot
+         OUTSIDE #root, so React hydration can never discard it. The Ad
+         Updates embed fills it in place; the explicit footer slot also
+         stops the embed auto-inserting a banner inside the React tree.
+         Malfunction fix 2026-12-18 (Ramone: "a lot of malfunctions" +
+         "Add ads updates ads / Everything"): the two extra stacked
+         slots that rendered the same HOUSE PROMO block three times at
+         the page bottom are removed — per-page Ad Updates placements
+         (leaderboard + card) now live inside the React pages, once per
+         page, matching the flagship's page-type coverage. -->
     <div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
     <script type="module" src="/src/main.jsx"></script>
   <script src="/page-slider.js" defer></script>
@@ -189,6 +218,12 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
   <script src="https://topspeedserviceos.com/promos-embed.js" defer></script>
   <script src="https://topspeedserviceos.com/speedy-guide.js" defer></script>
   <script async src="https://topspeedserviceos.com/tops-updates-embed.js"></script>
+  <!-- FlyStream / FlyOS rotation embed (Ramone directive 2026-12-18
+       "Add real fly stream ads" + "Everything"): the same live
+       rotation embed that serves on the flagship. It fills the
+       [data-fly-rotation] units placed once per page in the React
+       pages from the real FlyOS rotation feed. -->
+  <script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
   <script>
   /* P-176(a) (Ramone approved 2026-12-18, "Approve all"): only one Tell
      Speedy visible at a time near the footer — when the in-page Tell

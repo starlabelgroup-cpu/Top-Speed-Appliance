@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Booking from '../components/Booking'
 import LibraryAd from '../components/LibraryAd'
+import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from '../components/AdSlots'
 import MobileStickyBar from '../components/MobileStickyBar'
 import { attributionParams, attributionSearch, openSpeedy, withAttribution } from '../lib/serviceOs'
 
@@ -87,6 +88,15 @@ export default function BookPage() {
           from the Service OS Ads Library. Renders nothing when the
           library returns no ad. */}
       <LibraryAd slot="book" />
+
+      {/* Ad placements (2026-12-18 "Everything"): one Ad Updates card
+          + one live FlyStream rotation unit on the booking page. */}
+      <AdSection>
+        <TopsUpdatesSlot placement="home" layout="card" />
+      </AdSection>
+      <AdSection>
+        <FlyRotationSlot />
+      </AdSection>
 
       <MobileStickyBar />
     </div>

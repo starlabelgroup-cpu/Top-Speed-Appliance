@@ -1,5 +1,6 @@
 import React from 'react'
 import { SERVICE_OS_LINKS } from '../lib/serviceOs'
+import { AdSection, FlyRotationSlot } from '../components/AdSlots'
 
 /**
  * Media OS / Top Speed 360 — Figma frame 05.
@@ -182,6 +183,13 @@ export default function MediaPage() {
           Every video, story and event ends in the same flywheel: watch → learn → book → track →
           review → refer.
         </p>
+
+        {/* FlyStream rotation unit (2026-12-18 "Everything"): one live
+            FlyOS rotation placement on the media page, alongside the
+            existing Ad Updates video slot above. */}
+        <AdSection>
+          <FlyRotationSlot />
+        </AdSection>
       </div>
     </div>
   )

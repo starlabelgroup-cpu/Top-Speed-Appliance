@@ -7,6 +7,7 @@ import SocialStreamBlock from '../components/SocialStreamBlock'
 import LibraryAd from '../components/LibraryAd'
 import { FleetStrip, RacingIcon, Stoplight } from '../components/RacingMotifs'
 import CommercialServices from '../components/CommercialServices'
+import { TopsUpdatesSlot, FlyRotationSlot } from '../components/AdSlots'
 
 /**
  * Homepage — Figma frame 01 "Desktop Homepage — .NET × Service OS"
@@ -138,6 +139,11 @@ export default function HomePage() {
           Renders nothing when the library returns no ad. */}
       <LibraryAd slot="home" />
 
+      {/* Ad Updates leaderboard (2026-12-18 "Everything"): the
+          flagship's top-of-page Ad Updates placement, once, filled by
+          the real Ad Updates feed. */}
+      <TopsUpdatesSlot placement="home" layout="leaderboard" style={{ maxWidth: 1060, margin: '14px auto', padding: '0 16px' }} />
+
       {/* Appliance Plus shopping snippet (APR-20261213-020) — in-flow
           homepage card, no overlay. */}
       <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
@@ -180,24 +186,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Fly Stream snippet (APR-20261213-023) — in-flow homepage
-          card beside LiveSphere, no overlay. */}
+      {/* FlyStream rotation unit (Ramone directive 2026-12-18): the
+          static "Fly Stream — Live Flyers" promo card that stood here
+          (APR-20261213-023) is REMOVED on his order, and this position
+          now carries a REAL FlyStream ad placement — the live FlyOS
+          rotation unit, filled by rotation-embed.js from the real
+          FlyStream feed. No static promo card, no sample ads; an empty
+          feed leaves the unit dark. */}
       <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
         <div className="os-wrap">
-          <a
-            href="https://speed-flyers-flyos.vercel.app/?utm_source=topspeedappliance.net&utm_medium=snippet&utm_campaign=fly-stream#flystream"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-fly-stream-snippet="homepage"
-            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, boxSizing: 'border-box', width: '100%', maxWidth: '100%', padding: '20px 22px', borderRadius: 18, background: '#0A0A0A', color: '#FFFFFF', textDecoration: 'none', border: '2px solid #E8232A' }}
-          >
-            <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 46, height: 46, flex: 'none', borderRadius: 12, background: '#E8232A', color: '#FFFFFF', fontWeight: 900, fontSize: 26, lineHeight: 1 }}>▶</span>
-            <span style={{ flex: '1 1 190px', minWidth: 0 }}>
-              <span style={{ display: 'block', fontWeight: 800, fontSize: 20, lineHeight: 1.25 }}>Fly Stream — Live Flyers</span>
-              <span style={{ display: 'block', marginTop: 4, fontSize: 14.5, lineHeight: 1.45, color: '#E8E8E8' }}>Watch live flyers on Fly Stream.</span>
-            </span>
-            <span style={{ flex: 'none', fontWeight: 800, fontSize: 15, color: '#FFFFFF', background: '#E8232A', borderRadius: 999, padding: '10px 18px' }}>Watch →</span>
-          </a>
+          <FlyRotationSlot />
         </div>
       </section>
 
@@ -224,6 +222,14 @@ export default function HomePage() {
         </div>
       </section>
       <CommercialServices />
+
+      {/* Ad Updates card (2026-12-18 "Everything"): the flagship's
+          mid-page Ad Updates placement, once. */}
+      <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
+        <div className="os-wrap">
+          <TopsUpdatesSlot placement="home" layout="card" />
+        </div>
+      </section>
       {/* ---------- 2026 poster set ---------- */}
       <section className="os-section" style={{ paddingTop: 6 }}>
         <div className="os-wrap">
@@ -246,6 +252,14 @@ export default function HomePage() {
       </section>
       <div className="os-checker-sm" style={{ height: 20 }} aria-hidden="true" />
 
+      {/* FlyStream rotation unit (2026-12-18 "Everything") — homepage
+          placement 2 of 4, matching the flagship's homepage count. */}
+      <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
+        <div className="os-wrap">
+          <FlyRotationSlot />
+        </div>
+      </section>
+
       {/* ---------- need moment (scenario library, below the posters) ---------- */}
       <section className="os-section" style={{ paddingTop: 10 }}>
         <div className="os-wrap">
@@ -256,7 +270,7 @@ export default function HomePage() {
             half cooked. That is the moment Top Speed is built for — book in under a minute and a
             Service Setter confirms your window by phone.
           </p>
-          <figure style={{ margin: '18px 0 0', maxWidth: 760 }}>
+          <figure style={{ margin: '18px auto 0', maxWidth: 980 }}>
             <img
               src="/visuals/scenario/need-oven-dead-dinner.webp"
               alt="The oven stops heating with dinner inside — time to book a repair"
@@ -264,7 +278,7 @@ export default function HomePage() {
               style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 14, border: '1.5px solid #D8E2F2' }}
             />
           </figure>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, marginTop: 16, maxWidth: 760 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginTop: 16, marginLeft: 'auto', marginRight: 'auto', maxWidth: 980 }}>
             <figure style={{ margin: 0 }}>
               <img
                 src="/visuals/scenario/need-warm-fridge.webp"
@@ -301,6 +315,14 @@ export default function HomePage() {
           <p style={{ marginTop: 22 }}>
             <Link className="os-btn os-btn-red" to="/service-request">Book a Repair</Link>
           </p>
+        </div>
+      </section>
+
+      {/* FlyStream rotation unit (2026-12-18 "Everything") — homepage
+          placement 3 of 4. */}
+      <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
+        <div className="os-wrap">
+          <FlyRotationSlot />
         </div>
       </section>
 
@@ -399,6 +421,14 @@ export default function HomePage() {
             Broward homeowners with <a href={SERVICE_OS_LINKS.ads} target="_blank" rel="noopener noreferrer">Local OS ads</a>.
             {' '}We service {APPLIANCES.length} appliance types across all twelve cities.
           </p>
+        </div>
+      </section>
+
+      {/* FlyStream rotation unit (2026-12-18 "Everything") — homepage
+          placement 4 of 4. */}
+      <section className="os-section" style={{ paddingTop: 10, paddingBottom: 10 }}>
+        <div className="os-wrap">
+          <FlyRotationSlot />
         </div>
       </section>
 

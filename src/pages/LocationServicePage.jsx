@@ -6,6 +6,7 @@ import { SERVICE_OS_LINKS, openSpeedy, useAttributionSearch, withAttribution } f
 import { useSeo } from '../utils/useSeo'
 import SocialStreamBlock from '../components/SocialStreamBlock'
 import LibraryAd from '../components/LibraryAd'
+import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from '../components/AdSlots'
 import * as ga4Events from '../utils/ga4Events'
 import * as googleAdsTracking from '../utils/googleAdsTracking'
 import '../styles/location-service-page.css'
@@ -373,6 +374,15 @@ export default function LocationServicePage({ citySlug: citySlugProp, serviceSlu
           through — the next IMAGE or TEXT ad for this city + service.
           Renders nothing when the library returns no ad. */}
       <LibraryAd slot="location" service={serviceSlug} city={citySlug} />
+
+      {/* Ad placements (2026-12-18 "Everything"): one Ad Updates card
+          + one live FlyStream rotation unit per location/service page. */}
+      <AdSection>
+        <TopsUpdatesSlot placement="home" layout="card" />
+      </AdSection>
+      <AdSection>
+        <FlyRotationSlot />
+      </AdSection>
 
       <SocialStreamBlock />
     </main>

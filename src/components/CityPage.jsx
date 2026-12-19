@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { SERVICE_OS_LINKS, attributionSearch, useAttributionSearch, withAttribution } from '../lib/serviceOs'
 import SocialStreamBlock from './SocialStreamBlock'
 import LibraryAd from './LibraryAd'
+import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from './AdSlots'
 import { RacingIcon } from './RacingMotifs'
 import '../styles/service-and-city-pages.css'
 
@@ -126,8 +127,17 @@ const CityPageComponent = ({ city }) => {
 
   return (
     <div className="city-page">
-      <figure className="ts-poster ts-poster-graphic">
-        <img src="/visuals/visual-cities.webp" alt="Top Speed Appliance — serving 12 Broward cities" />
+      <figure className="ts-poster ts-poster-graphic ts-city-poster">
+        {/* Malfunction fix 2026-12-18: the shared cities creative
+            (visual-cities.webp) carries the WRONG phone baked into
+            its call band — 954-931-7997, the Turbo/Cleanout Vents
+            number. On city pages the band is covered by a live text
+            band with the public Top Speed number, 844-460-7038 (the
+            .ts-call-band overlay in service-and-city-pages.css). The
+            shared asset itself is untouched — its other uses keep
+            their original creative. */}
+        <img src="/visuals/visual-cities.webp" alt="Top Speed Appliance — serving 12 Broward cities — call 844-460-7038" />
+        <span className="ts-call-band" aria-hidden="true">CALL NOW · 844-460-7038</span>
       </figure>
       {/* Hero Section */}
       <section className="city-hero">
@@ -144,7 +154,7 @@ const CityPageComponent = ({ city }) => {
               <svg className="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4" stroke="#E8322E"/><circle cx="12" cy="12" r="1" fill="#E8322E" stroke="none"/></svg> Schedule Service Today
             </button>
             <a href="https://wa.me/19549317997?text=Hi%20Top%20Speed%20Appliance%2C%20I%20need%20appliance%20repair" className="cta-button cta-wa" target="_blank" rel="noopener noreferrer">
-              Chat on WhatsApp
+              <svg className="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 0 0-7.2 12.7L3.6 20.4l4.2-1.1A8.4 8.4 0 1 0 12 3.6z"/><g transform="translate(5.4 5.2) scale(0.55)"><path d="M5.2 4h3.4l1.4 4.2-2.1 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.1L20 15.4v3.4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z"/></g></svg> Chat on WhatsApp
             </a>
           </div>
         </div>
@@ -165,6 +175,12 @@ const CityPageComponent = ({ city }) => {
           <li><a href={withAttribution('/appliance-installation', attrQs)}>Appliance Installation</a></li>
         </ul>
       </section>
+
+      {/* Ad Updates placement (2026-12-18 "Everything"): one card
+          slot per city page, filled by the real Ad Updates feed. */}
+      <AdSection>
+        <TopsUpdatesSlot placement="home" layout="card" />
+      </AdSection>
 
       {/* Why Choose Us */}
       <section className="city-section">
@@ -246,6 +262,12 @@ const CityPageComponent = ({ city }) => {
           from the Service OS Ads Library for this city. Renders
           nothing when the library returns no ad. */}
       <LibraryAd slot="city" city={city} />
+
+      {/* FlyStream rotation placement (2026-12-18 "Everything"): one
+          live FlyOS rotation unit per city page. */}
+      <AdSection>
+        <FlyRotationSlot />
+      </AdSection>
 
       {/* Final CTA */}
       <section className="city-final-cta">

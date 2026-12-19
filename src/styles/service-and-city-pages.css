@@ -430,3 +430,61 @@
     flex: 1 1 28%;
   }
 }
+
+/* ================================================================
+   MALFUNCTION FIX PACK — 2026-12-18 (Ramone directive: fix the
+   .net malfunctions). City/service template pages only.
+   ================================================================ */
+
+/* (#14) CTA buttons were inline-block with unsized .fxi icons —
+   the Call button measured 324px tall around a 276px phone glyph,
+   cropped by its card. Buttons are now centred flex rows with the
+   icons at 20px. */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cta-button svg.fxi { width: 20px; height: 20px; flex: none; }
+
+/* (#13) "WHY <CITY> CHOOSES…" checklist: the checkmark sits at the
+   list's left edge (::before, left:0) while section text is
+   centred, leaving a ~500px gap between mark and label on wide
+   screens. The list now sizes to its content and centres as a
+   block, with labels left-aligned beside their marks. The problems
+   list on service pages shares the same pattern and fix. */
+.benefits-list, .problems-list {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* (#11) City-page poster call band: the shared cities creative has
+   the wrong phone (954-931-7997) baked into its black call band.
+   City pages cover that band with live text carrying the public
+   number, 844-460-7038, in the same gold condensed style. The band
+   geometry matches the creative (band = bottom ~11% of the 1200x800
+   image); the font size rides the figure width via container units
+   so it tracks the baked text at every viewport. */
+.ts-city-poster { position: relative; container-type: inline-size; }
+.ts-city-poster .ts-call-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 11.4%;
+  background: #000;
+  color: #f4a901;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: clamp(17px, 4.6vw, 56px);
+  font-size: 5.3cqw;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}

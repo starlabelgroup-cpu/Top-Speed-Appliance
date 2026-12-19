@@ -18,6 +18,7 @@ import {
 } from '../data/seoLeadData'
 import { titleCase } from '../utils/slug'
 import { useSeo } from '../utils/useSeo'
+import { AdSection, TopsUpdatesSlot, FlyRotationSlot } from '../components/AdSlots'
 import '../styles/seo-leads.css'
 
 function safeOrigin() {
@@ -617,6 +618,15 @@ export default function SeoLandingPage() {
           )}
         </div>
       </section>
+
+      {/* Ad placements (2026-12-18 "Everything"): one Ad Updates card
+          + one live FlyStream rotation unit per SEO landing page. */}
+      <AdSection>
+        <TopsUpdatesSlot placement="home" layout="card" />
+      </AdSection>
+      <AdSection>
+        <FlyRotationSlot />
+      </AdSection>
     </main>
   )
 }
