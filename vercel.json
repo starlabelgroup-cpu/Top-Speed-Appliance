@@ -3,48 +3,6 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/favicon.ico",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-favicon.ico",
-      "permanent": false
-    },
-    {
-      "source": "/favicon.svg",
-      "destination": "https://topspeedserviceos.com/favicon.svg",
-      "permanent": false
-    },
-    {
-      "source": "/favicon-16.png",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-16.png",
-      "permanent": false
-    },
-    {
-      "source": "/favicon-32.png",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-32.png",
-      "permanent": false
-    },
-    {
-      "source": "/favicon-48.png",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-512.png",
-      "permanent": false
-    },
-    {
-      "source": "/icon-192.png",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-192.png",
-      "permanent": false
-    },
-    {
-      "source": "/icon-512.png",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-512.png",
-      "permanent": false
-    },
-    {
-      "source": "/apple-touch-icon.png",
-      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/tsas-180.png",
-      "permanent": false
-    }
-  ],
   "rewrites": [
     {
       "source": "/account",
