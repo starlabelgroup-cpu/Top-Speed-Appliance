@@ -358,7 +358,9 @@ export default function HomePage() {
       {/* ---------- ecosystem band ---------- */}
       <section className="os-eco">
         <div className="os-wrap">
-          <p className="os-eco-brand">GET TOP SPEED</p>
+          <p className="os-eco-brand">GET TOP SPEED.</p>
+          <p style={{ margin: '2px 0 0', fontWeight: 700, fontSize: '17px', color: '#fff' }}>Service. Technology. Intelligence.</p>
+          <p style={{ margin: '2px 0 10px', fontSize: '14.5px', color: '#b9cdf0' }}>Everything for appliances. Everything connected.</p>
           <h2 className="os-h2">One platform. Every door.</h2>
           <p className="os-sub">
             topspeedappliance.net is now a front door of the Service OS — every booking, call and

@@ -10,5 +10,5 @@ export default function OverdriveHeader({bookingUrl='/book-service',homeUrl='/',
      sat in this bar (a second red booking button beside the main nav's)
      is removed — one booking button per header (the nav's BOOK SERVICE).
      The ENGAGE OVERDRIVE TV button keeps its boost behaviour. */}
- <div className="ts-bottom"><span>GET TOP SPEED — SERVICE IN OVERDRIVE</span><button type="button" aria-pressed={boost} onClick={engage}>{boost?'OVERDRIVE TV ACTIVE':'ENGAGE OVERDRIVE TV'}</button></div></header>;
+ <div className="ts-bottom"><span style={{display:'flex',flexDirection:'column',lineHeight:1.3}}><b style={{letterSpacing:'.04em'}}>GET TOP <span style={{color:'#ff3030'}}>SPEED.</span></b><small style={{opacity:.88,fontSize:'11px',letterSpacing:'.05em'}}>Service. Technology. Intelligence. Everything for appliances. Everything connected.</small></span><button type="button" aria-pressed={boost} onClick={engage}>{boost?'OVERDRIVE TV ACTIVE':'ENGAGE OVERDRIVE TV'}</button></div></header>;
 }

@@ -158,7 +158,7 @@ export const LOCATION_SERVICE_PAGES = [
       },
       {
         question: 'What is the cost range for refrigerator repair?',
-        answer: 'Residential pricing is flat, not a range: a $99 diagnostic, collected at booking and credited in full toward an approved repair — and still due if you decline the repair. Repair labor is $210 flat, and installation labor is $150 flat. Parts and materials are priced in a written quote, and no work is done without your approved written quote. Commercial service is priced by custom quote.'
+        answer: 'Residential pricing is flat, not a range: a $99 diagnostic, collected at booking and credited in full toward an approved repair — and still due if you decline the repair. Repair labor is $210 flat. Installation labor, parts and materials are priced in a written quote, and no work is done without your approved written quote. Commercial service is priced by custom quote.'
       },
       {
         question: 'How long do repairs usually take?',
