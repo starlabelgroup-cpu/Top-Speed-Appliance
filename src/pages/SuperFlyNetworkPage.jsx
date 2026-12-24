@@ -132,6 +132,31 @@ export default function SuperFlyNetworkPage() {
         </div>
       </div>
 
+      <div style={{ maxWidth: 1180, margin: '26px auto 0' }}>
+        <div style={{ ...streamTitle, textAlign: 'center', fontSize: 17 }}>PARTNER AD SYSTEMS — ALL IN THE NETWORK</div>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          {[
+            ['SUPER FLY STREAM', 'AdStream sponsored content and the Google Search Ads system for Top Speed.', 'LIVE'],
+            ['PULSESTREAM X', 'Partner website video and display placements — Campaign 01 placements active.', 'ACTIVE'],
+            ['PULSEDISPLAY', 'The display network: banners, native and in-content advertising.', 'ACTIVE'],
+            ['LOW FLY STREAM', 'Ad stream for low-visibility partner websites and local news outlets.', 'LIVE'],
+            ['AD UPDATES', 'Listing ad updates pushed on Zillow and Realtor.', 'LIVE'],
+            ['AD VISUALS', 'Streaming visual ads across the Top Speed surfaces.', 'LIVE'],
+            ['FLYWHEEL', 'The AI advertising platform — Ad Central, AdShare and AdField — bridged into the stream.', 'LIVE'],
+            ['AD GPS', 'Ad event tracking across the network.', 'LIVE'],
+            ['AD RUN', 'The weekly ad run sheet across ads, posts, search and offers.', 'LIVE'],
+          ].map(([name, desc, status]) => (
+            <div key={name} style={{ flex: '1 1 260px', background: '#0a0e1a', border: '1px solid #1c2740', borderRadius: 12, padding: '13px 14px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 900, fontSize: 14.5, letterSpacing: '.06em' }}>{name}</span>
+                <span style={{ background: '#0d3316', color: '#35d05a', border: '1px solid #1d5c2e', borderRadius: 999, padding: '2px 10px', fontWeight: 900, fontSize: 11 }}>{status}</span>
+              </div>
+              <div style={{ color: '#aebbd6', fontSize: 13.5, lineHeight: 1.55, marginTop: 6 }}>{desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div style={note}>SUPER FLY STREAM NETWORK — live ad inventory on both sides of the stream. The left side runs search &amp; display, the center carries the featured Super Fly Stream, and the right side runs offers &amp; shopping.</div>
     </div>
   )
