@@ -37,6 +37,7 @@ const ECO_CARDS = [
   { name: 'Appliance Connect', desc: 'Book, track and manage your repairs — customers', status: 'Live', href: SERVICE_OS_LINKS.connect },
   { name: 'Appliance Pro', desc: 'Commercial appliance service', status: 'Live', href: SERVICE_OS_LINKS.appliancePro },
   { name: 'PulseStream', desc: 'Live flyer streams', status: 'Live', href: SERVICE_OS_LINKS.pulseStream },
+  { name: 'Super Fly Stream Network', desc: 'Super Fly Stream + partner ad systems', status: 'Live', to: '/super-fly-stream-network' },
   { name: 'Top Speed 360', desc: 'Videos, stories and live events', status: 'Live', href: SERVICE_OS_LINKS.topSpeed360 },
   { name: 'Speedy Video', desc: 'Repair videos with Speedy', status: 'Live', href: SERVICE_OS_LINKS.speedyVideo },
   { name: 'Appliance X', desc: 'Records, invoices and warranties', status: 'Live', href: SERVICE_OS_LINKS.applianceX },
