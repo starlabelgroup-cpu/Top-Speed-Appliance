@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SERVICE_OS_LINKS, SERVICE_OS_WEB, openSpeedy, openGuide, openTurboSearch, useAttributionSearch, withAttribution } from '../lib/serviceOs'
-import { ShieldBadge } from './RacingMotifs'
 
 function Header() {
   const [open, setOpen] = useState(false)
@@ -49,18 +48,11 @@ function Header() {
           openSpeedy(), the same mechanism every Speedy button uses. */}
       <div className="header-strip">
         <div className="header-strip-inner">
-          <Link to="/" className="os-logo" aria-label="Top Speed Appliance Repair — The Faster, The Better. — home">
-            <span className="ts-header-shield" aria-hidden="true"><ShieldBadge size={40} /></span>
-            <img
-              src="/logo-header.jpg"
-              alt="Top Speed Appliance Repair — The Faster, The Better."
-              className="os-logo-img"
-              width="500"
-              height="217"
-            />
-            <span className="os-lockup">
-              <b>Top Speed Appliance Repair</b>
-              <small>Serving South Florida</small>
+          <Link to="/" className="os-logo" aria-label="GET TOP SPEED — Top Speed Appliance — home">
+            <span className="gts-lockup">
+              <span className="gts-name">GET TOP <span className="gts-speed">SPEED.</span></span>
+              <span className="gts-sub">Service. Technology. Intelligence.</span>
+              <span className="gts-tag">Everything for appliances. Everything connected.</span>
             </span>
           </Link>
 

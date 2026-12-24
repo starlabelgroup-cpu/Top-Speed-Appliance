@@ -2035,6 +2035,19 @@
 .os-lockup { display: flex; flex-direction: column; line-height: 1.15; margin-left: 12px; min-width: 0; }
 .os-lockup b { color: #fff; font-size: 16.5px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .os-lockup small { color: #B9CFF2; font-size: 12px; white-space: nowrap; }
+/* GET TOP SPEED header lockup (Ramone directive 2026-12-24, PT-793 correction):
+   replaces the Top Speed Appliance brand block at the top header, exactly as
+   his lockup card — name line, Service. Technology. Intelligence., tag line. */
+.gts-lockup { display: flex; flex-direction: column; line-height: 1.12; min-width: 0; }
+.gts-lockup .gts-name { color: #fff; font-weight: 800; font-size: clamp(19px, 3.2vw, 29px); letter-spacing: .01em; white-space: nowrap; }
+.gts-lockup .gts-name .gts-speed { color: #e81111; }
+.gts-lockup .gts-sub { color: #fff; font-weight: 700; font-size: clamp(11px, 1.7vw, 15.5px); white-space: nowrap; margin-top: 2px; }
+.gts-lockup .gts-tag { color: #B9CDF0; font-size: clamp(10px, 1.4vw, 13px); white-space: nowrap; margin-top: 2px; }
+@media (max-width: 560px) {
+  .gts-lockup .gts-tag { display: none; }
+  .gts-lockup .gts-name { font-size: 19px; }
+  .gts-lockup .gts-sub { font-size: 11px; }
+}
 .os-call-btn { flex: none; background: #d61f26; color: #fff !important; border-radius: 999px; padding: 10px 18px; font-weight: 800; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 860px) {
   .os-call-btn { margin-left: auto; padding: 9px 14px; }
