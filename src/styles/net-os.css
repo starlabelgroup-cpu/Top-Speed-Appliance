@@ -2723,11 +2723,19 @@ html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!i
 
 /* Ramone 2026-12-15: true original .net desktop+mobile.
    Rotation/interface embed removed in AppRoutes; kill its player
-   reserve/skeleton so no red blank, header unclipped, full page. */
-header.ts-header{margin-bottom:0!important}
-header.ts-header::after{display:none!important;content:none!important}
+   reserve/skeleton so no red blank, header unclipped, full page.
+   RESTORE 2026-12-24 (Ramone directive, voice: "What happened to
+   the Super Fly Ad Stream that I told you to add on the .net?"):
+   the two header.ts-header kill lines and the player's display:none
+   are LIFTED — the P-146 reserve/skeleton rules above govern again
+   and the embed's auto-injected Super Fly Ad Stream hero player
+   (#data-adstream-live-player, after the Overdrive strip) shows
+   again, exactly as in the last build before the 2026-12-16 kill
+   (commit 2b5a263d). The interface bar/sheet stay OFF and the
+   rotation-unit height line below is unchanged (the 2026-12-18
+   malfunction pack's later restore governs the units). */
 [data-fly-rotation]{min-height:0!important;height:0!important}
-#data-adstream-live-player,#ts-interface-bar,#ts-interface-sheet{display:none!important}
+#ts-interface-bar,#ts-interface-sheet{display:none!important}
 .ts-panel{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
 
 /* Ramone 2026-12-15: keep menu + header in place, original full
