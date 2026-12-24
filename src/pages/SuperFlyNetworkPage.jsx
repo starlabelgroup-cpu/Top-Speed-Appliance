@@ -47,14 +47,8 @@ const note = { maxWidth: 1180, margin: '16px auto 0', color: '#7286ab', fontSize
 export default function SuperFlyNetworkPage() {
   return (
     <div style={wrap}>
-      <div style={head}>
-        <h1 style={hTitle}>TOP SPEED SUPER HEADER</h1>
-        <div style={hSub}>NEW SUPER FLY STREAM — BOTH SIDES LIVE</div>
-      </div>
-
       <div style={cols}>
         <div style={col}>
-          <div style={sideLabel}>LEFT SIDE</div>
           <div style={discover}>DISCOVER</div>
           <span style={item}>Search Ads</span>
           <span style={item}>Ad Network</span>
@@ -72,7 +66,6 @@ export default function SuperFlyNetworkPage() {
         </div>
 
         <div style={col}>
-          <div style={sideLabel}>RIGHT SIDE</div>
           <div style={connect}>CONNECT</div>
           <a style={item} href={BOOK_URL}>Book Service</a>
           <a style={item} href="https://topspeedserviceos.com/">Ask Speedy</a>
@@ -91,7 +84,6 @@ export default function SuperFlyNetworkPage() {
 
       <div style={cols}>
         <div style={col}>
-          <div style={streamTitle}>LEFT AD STREAM</div>
           <div style={adCard}>
             <div style={sponsored}><span style={sponsoredB}>Sponsored</span> &middot; Google Search Ads</div>
             <div style={{ color: '#dbe4f5', fontSize: 14.5, marginTop: 5 }}>Top Speed Appliance &rsaquo; topspeedserviceos.com</div>
@@ -117,7 +109,6 @@ export default function SuperFlyNetworkPage() {
         </div>
 
         <div style={col}>
-          <div style={streamTitle}>RIGHT AD STREAM</div>
           <div style={adCard}>
             <div style={displayLabel}>DISPLAY ADVERTISING</div>
             <div style={displayHead}>Ice Maker Repair</div>
