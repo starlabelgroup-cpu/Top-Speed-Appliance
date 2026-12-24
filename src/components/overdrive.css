@@ -2,3 +2,5 @@
 
 /* Malfunction fix 2026-12-18 (#1): compact the Overdrive bar on phones — same elements, tighter spacing, so the sticky stack below it starts higher and clips less. */
 @media(max-width:640px){.ts-top,.ts-bottom{padding:8px 12px;gap:10px}.ts-brand{font-size:21px}.ts-brand small{font-size:9px;letter-spacing:3px;margin-top:4px}.ts-lights{padding:6px;gap:5px}.ts-gauge{width:104px}.ts-road{height:24px}.ts-lanes{top:10px}.ts-second{top:17px}.ts-bottom span{font-size:10px}.ts-bottom button,.ts-bottom a{padding:9px 8px;font-size:11px}}
+
+.ts-brand .gts-lockup{font-style:normal}

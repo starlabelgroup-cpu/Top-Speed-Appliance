@@ -58,9 +58,7 @@ export default function SuperFlyNetworkPage() {
         </div>
 
         <div style={colCenter}>
-          <div style={{ color: '#8fa3c8', fontSize: 12, letterSpacing: '.3em', fontWeight: 700 }}>CENTER</div>
-          <div style={centerBrand}>TOP<br />SPEED</div>
-          <div style={centerStream}>SUPER FLY<br />STREAM</div>
+          <div style={centerStream}>SUPER FLY STREAM</div>
           <div><span style={livePill}>LIVE</span></div>
           <div style={centerMeta}>Sponsored content<br />Video &middot; Display &middot; Native</div>
         </div>
