@@ -27,7 +27,7 @@ const INFO_PAGES = {
         items: [
           'Residential diagnostic — $99, collected at booking and credited in full toward an approved repair (still due if you decline the repair)',
           'Residential repair labor — $210 flat',
-          'Installation labor — $150 flat',
+          'Installation labor — priced by written quote after an assessment',
           'Property managers — $45 per-unit service call + $185 labor per unit',
           'Commercial — priced by written quote; the $99 diagnostic never applies to commercial work',
           'Parts and materials — priced separately in your written quote',
@@ -37,7 +37,7 @@ const INFO_PAGES = {
     ],
     faqs: [
       { question: 'Do I pay if I do not approve the repair?', answer: 'Yes — the $99 residential diagnostic is due even if you decline the repair. If you approve the repair, the full $99 is credited toward it, so you never pay it twice.' },
-      { question: 'How much does a repair cost?', answer: 'Residential repair labor is $210 flat, plus any parts your appliance needs — parts are priced in the written quote you approve before work begins. Installation labor is $150 flat.' },
+      { question: 'How much does a repair cost?', answer: 'Residential repair labor is $210 flat, plus any parts your appliance needs — parts are priced in the written quote you approve before work begins. Installation is priced by written quote after an assessment.' },
       { question: 'Is pricing the same for every appliance?', answer: 'Labor is flat by job type, not by appliance. What changes from job to job is the parts your appliance needs, and those are always quoted and approved in writing first.' },
     ],
   },
