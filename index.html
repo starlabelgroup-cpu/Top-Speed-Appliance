@@ -250,5 +250,7 @@ body:has(#data-adstream-live-player) header.ts-header::after { display: none; }
     new MutationObserver(bind).observe(document.documentElement, { childList: true, subtree: true });
   })();
   </script>
+  <!-- Top Speed Retargeting pixel (PT-801, activated by Ramone 2026-12-24). Additive only: one tag, nothing else changes. Tag base is the retargeting platform PUBLIC_API_BASE; it flips to the hosted HTTPS tag domain when hosting lands (PT-776 gate). -->
+  <script async src="http://localhost:5000/pixel.js" data-site-key="tsr_site_net_f464a62cff"></script>
 </body>
 </html>
